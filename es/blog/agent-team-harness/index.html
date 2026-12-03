@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>851 PR con un equipo de agentes: el secreto está en lo que cada uno le pasa al siguiente · Jose López</title>
+<meta name="description" content="El arnés cambia con cada modelo. Lo que hace que el equipo entregue se queda: una cadena fija, reglas concretas y una comunicación limpia entre los agentes.">
+<link rel="canonical" href="https://joselopez.pro/es/blog/agent-team-harness/">
+<link rel="alternate" hreflang="en" href="https://joselopez.pro/en/blog/agent-team-harness/"><link rel="alternate" hreflang="es" href="https://joselopez.pro/es/blog/agent-team-harness/"><link rel="alternate" hreflang="x-default" href="https://joselopez.pro/en/blog/agent-team-harness/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="851 PR con un equipo de agentes: el secreto está en lo que cada uno le pasa al siguiente">
+<meta property="og:description" content="El arnés cambia con cada modelo. Lo que hace que el equipo entregue se queda: una cadena fija, reglas concretas y una comunicación limpia entre los agentes.">
+<meta property="og:url" content="https://joselopez.pro/es/blog/agent-team-harness/">
+<meta property="og:image" content="https://joselopez.pro/en/blog/agent-team-harness/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Jose López" href="/es/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Plantilla común del blog (opción C): marca Disrupted AI; el cuerpo de cada artículo es libre y puede traer su propio <style> */
+:root{--bg:#F8F4F1;--paper:#FFFFFF;--ink:#2E2829;--muted:#6F6461;--line:#DCD2CD;--accent:#B17565;--harness:#726598;--agent:#14546E;--ok:#5D6A33;--stop:#6C3531;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#252021;--paper:#362F30;--ink:#EDE3DF;--muted:#A39A96;--line:#4A4243;--accent:#D39585;--harness:#D2BFF8;--agent:#8FB0DA;--ok:#B9D69E;--stop:#E8806F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#252021;--paper:#362F30;--ink:#EDE3DF;--muted:#A39A96;--line:#4A4243;--accent:#D39585;--harness:#D2BFF8;--agent:#8FB0DA;--ok:#B9D69E;--stop:#E8806F;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Jost,"Segoe UI",system-ui,sans-serif;padding-inline:20px}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.cab,.pie,.post{max-width:760px;margin:0 auto}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--line)}
+.cab nav{display:flex;gap:18px;align-items:center;font-size:15px}
+.idioma{font:600 12px Jost,sans-serif;letter-spacing:.14em;padding:5px 11px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none}
+.logo{color:var(--ink);display:block}
+.post{padding-block:36px 24px}
+.post .meta{font:500 12px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.post h1{font:600 clamp(32px,5.5vw,50px)/1.1 Jost,sans-serif;margin:0 0 14px;text-wrap:balance}
+.post .dek{font-size:21px;color:var(--muted);margin:0 0 30px;text-wrap:balance}
+.post h2{font:600 27px/1.25 Jost,sans-serif;margin:46px 0 12px;text-wrap:balance}
+.post h3{font:600 21px/1.3 Jost,sans-serif;margin:30px 0 8px}
+.post p,.post li{max-width:68ch}
+.post code{font:15px "JetBrains Mono",monospace;background:var(--line);padding:1px 5px;border-radius:4px}
+.post img,.post video,.post svg{max-width:100%;height:auto}
+.post figure{margin:28px 0}
+.post figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.pie{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding-block:28px 56px;border-top:1px solid var(--line);margin-top:40px;font-size:14px;color:var(--muted)}
+.pie nav{display:flex;gap:16px}
+</style>
+
+</head>
+<body>
+<header class="cab">
+  <a class="logo" href="/es/blog/" aria-label="Escritos"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 871.38 220" width="140" height="35" aria-label="Disrupted AI" style="display:block">
+
+<g transform="translate(0 0) scale(1.3409)"><g transform="translate(-18 -18)"><g id="monograma">
+  <g id="mitad-superior">
+    <path d="M30,30 H100 A70,70 0 0 1 169.95,97.5 H30 Z" fill="currentColor"/>
+    <path d="M82,60 L96.83,97.5 L67.17,97.5 Z" fill="#D39585"/>
+    <rect x="128" y="60" width="14" height="37.5" fill="#D39585"/>
+  </g>
+  <g id="mitad-inferior" transform="translate(12 0)">
+    <path d="M30,102.5 H169.95 A70,70 0 0 1 100,170 H30 Z" fill="currentColor"/>
+    <path d="M65.2,102.5 L98.8,102.5 L116,146 L48,146 Z" fill="#D39585"/>
+    <rect x="128" y="102.5" width="14" height="43.5" fill="#D39585"/>
+  </g>
+</g></g></g>
+<rect id="divisor" x="290" y="55" width="3" height="110" fill="currentColor" opacity=".25"/>
+<g id="wordmark">
+  <path id="DISRUPTED" transform="translate(347 131)" fill="currentColor" d="M4.5428466796875 -42.0V0.0H13.345854492187499V-42.0ZM18.81434326171875 0.0Q25.44864990234375 0.0 30.40723022460937 -2.5885693359374997Q35.365810546875 -5.177138671874999 38.10438354492187 -9.887138671875Q40.84295654296875 -14.597138671875 40.84295654296875 -21.0Q40.84295654296875 -27.42857666015625 38.10438354492187 -32.12571899414063Q35.365810546875 -36.822861328125 30.40723022460937 -39.4114306640625Q25.44864990234375 -42.0 18.81434326171875 -42.0H10.062956542968749V-34.19989013671875H18.55718994140625Q21.32572998046875 -34.19989013671875 23.777138671875 -33.43704711914063Q26.228547363281248 -32.6742041015625 28.07139404296875 -31.079937744140626Q29.91424072265625 -29.48567138671875 30.96423706054687 -26.98283203125Q32.0142333984375 -24.47999267578125 32.0142333984375 -21.0Q32.0142333984375 -17.52000732421875 30.96423706054687 -15.017167968749998Q29.91424072265625 -12.514328613281249 28.07139404296875 -10.920062255859374Q26.228547363281248 -9.3257958984375 23.777138671875 -8.562952880859374Q21.32572998046875 -7.80010986328125 18.55718994140625 -7.80010986328125H10.062956542968749V0.0Z M60.7028466796875 -42.0V0.0H69.4029931640625V-42.0Z M95.33150390624999 -14.108627929687499 89.19427734374999 -9.75427734375Q90.59999267578124 -6.81427001953125 93.06000366210937 -4.319981689453125Q95.5200146484375 -1.825693359375 98.8414599609375 -0.355693359375Q102.16290527343749 1.114306640625 106.04578124999999 1.114306640625Q108.87436523437499 1.114306640625 111.5058068847656 0.24859130859375Q114.13724853515623 -0.6171240234375 116.22440185546873 -2.25427001953125Q118.31155517578124 -3.891416015625 119.52870483398436 -6.304281005859375Q120.74585449218749 -8.71714599609375 120.74585449218749 -11.78572998046875Q120.74585449218749 -14.48572265625 119.85443115234375 -16.53000732421875Q118.9630078125 -18.5742919921875 117.45015380859374 -20.108580322265624Q115.93729980468748 -21.64286865234375 114.02586914062499 -22.718587646484373Q112.1144384765625 -23.794306640625 110.07442382812499 -24.52288330078125Q106.92873046874999 -25.628591308593748 104.83730346679687 -26.66143798828125Q102.74587646484375 -27.69428466796875 101.70444213867187 -28.881416015625Q100.66300781249998 -30.068547363281247 100.66300781249998 -31.60282470703125Q100.66300781249998 -33.2056640625 101.92728149414062 -34.35421508789062Q103.19155517578125 -35.50276611328125 105.73723388671874 -35.50276611328125Q107.63149658203125 -35.50276611328125 109.12291625976562 -34.774204101562496Q110.61433593749999 -34.045642089843746 111.80147827148437 -32.81565307617187Q112.98862060546874 -31.585664062499998 113.84576660156249 -30.05137939453125L120.54014648437499 -33.80571533203125Q119.4687158203125 -36.0 117.50156616210937 -38.074288330078126Q115.53441650390624 -40.14857666015625 112.62440185546873 -41.50286499023437Q109.71438720703124 -42.8571533203125 105.72864990234373 -42.8571533203125Q101.82863525390624 -42.8571533203125 98.68290527343748 -41.434295654296875Q95.53717529296874 -40.01143798828125 93.69430664062499 -37.397145996093755Q91.85143798828123 -34.78285400390625 91.85143798828123 -31.225693359375Q91.85143798828123 -28.21711669921875 92.98715332031249 -26.08282470703125Q94.12286865234374 -23.94853271484375 95.87572631835937 -22.482813720703128Q97.62858398437498 -21.0170947265625 99.5614416503906 -20.082806396484376Q101.49429931640624 -19.14851806640625 103.02858398437499 -18.582802734375Q105.86574462890624 -17.537080078124998 107.80287963867187 -16.602799072265626Q109.7400146484375 -15.66851806640625 110.73857299804686 -14.45139404296875Q111.73713134765623 -13.23427001953125 111.73713134765623 -11.2628759765625Q111.73713134765623 -9.02575927734375 110.10857666015623 -7.692923583984375Q108.48002197265623 -6.360087890625 105.89148193359374 -6.360087890625Q103.6543505859375 -6.360087890625 101.73863891601562 -7.311511230468749Q99.82292724609374 -8.262934570312499 98.24578491210937 -10.015784912109375Q96.66864257812499 -11.76863525390625 95.33150390624999 -14.108627929687499Z M150.4800732421875 -19.542810058593748 163.07999999999998 0.0H173.2372998046875L159.52306640625 -19.542810058593748ZM140.9228466796875 -42.0V0.0H149.49441650390625V-42.0ZM146.18580322265623 -34.671313476562496H154.50864990234373Q156.7714892578125 -34.671313476562496 158.41718627929686 -33.92989379882812Q160.06288330078124 -33.18847412109375 160.97572998046874 -31.787061767578123Q161.88857666015625 -30.3856494140625 161.88857666015625 -28.37138671875Q161.88857666015625 -26.38283935546875 160.97572998046874 -24.968569335937502Q160.06288330078124 -23.55429931640625 158.41718627929686 -22.812879638671873Q156.7714892578125 -22.0714599609375 154.50864990234373 -22.0714599609375H146.18580322265623V-15.257080078125H155.02295654296876Q160.0029931640625 -15.257080078125 163.49586181640626 -16.928514404296877Q166.98873046875 -18.59994873046875 168.85301513671874 -21.629956054687497Q170.71729980468749 -24.659963378906248 170.71729980468749 -28.6285400390625Q170.71729980468749 -32.65711669921875 168.85301513671874 -35.6571240234375Q166.98873046875 -38.65713134765625 163.49586181640626 -40.32856567382812Q160.0029931640625 -42.0 155.02295654296876 -42.0H146.18580322265623Z M191.02284667968746 -42.0V-13.799999999999999Q191.02284667968746 -10.088547363281249 192.21856933593747 -7.2556823730468745Q193.4142919921875 -4.4228173828125 195.60001831054686 -2.515675048828125Q197.78574462890623 -0.6085327148437499 200.7214709472656 0.38146362304687503Q203.65719726562497 1.3714599609375 207.10291992187496 1.3714599609375Q210.54864257812497 1.3714599609375 213.48436889648434 0.38146362304687503Q216.4200952148437 -0.6085327148437499 218.60582153320308 -2.515675048828125Q220.79154785156248 -4.4228173828125 221.98727050781247 -7.2556823730468745Q223.18299316406248 -10.088547363281249 223.18299316406248 -13.799999999999999V-42.0H214.61142333984372V-14.314306640625Q214.61142333984372 -10.7657666015625 212.7214416503906 -8.575784912109375Q210.83145996093748 -6.38580322265625 207.10291992187496 -6.38580322265625Q203.37437988281246 -6.38580322265625 201.48439819335934 -8.575784912109375Q199.59441650390622 -10.7657666015625 199.59441650390622 -14.314306640625V-42.0Z M245.14284667968747 -42.0V0.0H253.71441650390622V-42.0ZM250.4058032226562 -34.75704345703125H258.7286499023437Q262.11433593749996 -34.75704345703125 264.1114562988281 -33.20563110351563Q266.1085766601562 -31.65421875 266.1085766601562 -28.6285400390625Q266.1085766601562 -25.63714599609375 264.1114562988281 -24.06859130859375Q262.11433593749996 -22.50003662109375 258.7286499023437 -22.50003662109375H250.4058032226562V-15.257080078125H258.7286499023437Q263.70868652343745 -15.257080078125 267.2015551757812 -16.877083740234376Q270.69442382812497 -18.497087402343748 272.5587084960937 -21.514237060546876Q274.42299316406246 -24.53138671875 274.42299316406246 -28.6285400390625Q274.42299316406246 -32.785693359374996 272.5587084960937 -35.772843017578126Q270.69442382812497 -38.75999267578125 267.2015551757812 -40.379996337890624Q263.70868652343745 -42.0 258.7286499023437 -42.0H250.4058032226562Z M290.08284667968746 -34.24273681640625H301.39715332031244V0.0H309.9687231445312V-34.24273681640625H321.2830297851562V-42.0H290.08284667968746Z M344.86295654296873 0.0H366.0429565429687V-7.2429565429687495H344.86295654296873ZM344.86295654296873 -34.75704345703125H366.0429565429687V-42.0H344.86295654296873ZM344.86295654296873 -18.72850341796875H364.8429565429687V-25.84288330078125H344.86295654296873ZM339.34284667968745 -42.0V0.0H347.6572631835937V-42.0Z M387.70284667968747 -42.0V0.0H396.5058544921875V-42.0ZM401.97434326171873 0.0Q408.6086499023437 0.0 413.5672302246093 -2.5885693359374997Q418.52581054687494 -5.177138671874999 421.2643835449218 -9.887138671875Q424.0029565429687 -14.597138671875 424.0029565429687 -21.0Q424.0029565429687 -27.42857666015625 421.2643835449218 -32.12571899414063Q418.52581054687494 -36.822861328125 413.5672302246093 -39.4114306640625Q408.6086499023437 -42.0 401.97434326171873 -42.0H393.22295654296875V-34.19989013671875H401.7171899414062Q404.4857299804687 -34.19989013671875 406.93713867187495 -33.43704711914063Q409.3885473632812 -32.6742041015625 411.2313940429687 -31.079937744140626Q413.0742407226562 -29.48567138671875 414.1242370605469 -26.98283203125Q415.1742333984375 -24.47999267578125 415.1742333984375 -21.0Q415.1742333984375 -17.52000732421875 414.1242370605469 -15.017167968749998Q413.0742407226562 -12.514328613281249 411.2313940429687 -10.920062255859374Q409.3885473632812 -9.3257958984375 406.93713867187495 -8.562952880859374Q404.4857299804687 -7.80010986328125 401.7171899414062 -7.80010986328125H393.22295654296875V0.0Z"/>
+  <g id="AI" transform="translate(811.52 89)">
+    <path d="M0,42 L16.59,0 L33.18,42 Z" fill="#D39585"/>
+    <rect x="47.46" y="0" width="8.4" height="42" fill="#D39585"/>
+  </g>
+</g>
+</svg>
+</a>
+  <nav><a href="/es/blog/">Escritos</a><button id="tema" type="button" aria-label="Light / dark" title="Light / dark" style="font:15px Jost,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer">◐</button><a class="idioma" href="/en/blog/agent-team-harness/" hreflang="en" lang="en">EN</a></nav>
+</header>
+<main class="post">
+<p class="meta">3 dic 2026</p><h1>851 PR con un equipo de agentes: el secreto está en lo que cada uno le pasa al siguiente</h1><p class="dek">El arnés cambia con cada modelo. Lo que hace que el equipo entregue se queda: una cadena fija, reglas concretas y una comunicación limpia entre los agentes.</p><style>
+.tldr{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 28px}
+.tldr strong{display:block;font:500 12px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.tldr ul{margin:0;padding-left:20px}
+.tabla{overflow-x:auto;margin:0 0 22px}
+.tabla table{border-collapse:collapse;width:100%;font-size:16px}
+.tabla th,.tabla td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tabla th{font-weight:600;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.post pre{background:#2E2829;color:#F3ECE8;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace;margin:0 0 22px}
+.post pre code{background:none;padding:0;color:inherit}
+.marco{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.marco svg{display:block;width:100%;height:auto}
+.marco .t{fill:var(--ink);font:600 34px Jost,sans-serif}.marco .s{fill:var(--muted);font:400 24px Jost,sans-serif}
+.marco .caja{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.nota{border-left:4px solid var(--accent);background:var(--paper);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.cierre{font-size:20px;margin-top:36px}
+.marco .f{fill:none;stroke:var(--muted);stroke-width:2}
+.boton{display:inline-block;margin:6px 0 22px;padding:10px 18px;border:1px solid var(--accent);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
+</style>
+
+<div class="tldr"><strong>En corto</strong>
+<ul>
+<li>Desde diciembre del año pasado, mi equipo de agentes ha fusionado 851 PR en el producto en el que trabajo, 410 de ellas solo en octubre y noviembre.</li>
+<li>La mediana entre que se abre una PR y se fusiona es de 1,9 horas.</li>
+<li>Lo que lo hace funcionar es el arnés: reglas muy concretas, un flujo muy específico y que cada paso se alimente de la salida del anterior. Al final tienes el panel con el que lo sigo, para que juegues con él.</li>
+</ul></div>
+
+<h2>El arnés cambia con el modelo</h2>
+<p>En diez meses, el equipo ha pasado por Opus 4.6, 4.7, 4.8, Opus 5 y Opus 5.5, y el arnés ha cambiado con ellos. Llamo arnés a todo lo que el agente no decide: quién hace qué, qué tiene que entregar, qué prueba tiene que pasar y quién puede decir que sí.</p>
+<p>Con Opus 4.6 a 4.8, el arnés tenía que ser muy específico, a veces casi para cada caso. Con modelos como Opus 5.5 o GPT-6.2 Sol funciona mejor al revés: menos instrucciones sobre cómo trabajar y un proceso muy claro. Lo que necesitan ahora es el proceso, los invariantes del proyecto y unas reglas generales sobre lo que sí y lo que no se hace. Sus ficheros de memoria y de instrucciones son más concretos, les dan más libertad y llevan pocas cosas.</p>
+<p>Yo lo veo como un conjunto de cuerdas, cada una tirando hacia un lado. Cuando una instrucción y una memoria se contradicen, el modelo trabaja peor. Así que cada vez que cambia el modelo toca revisar las cuerdas y quitar las que sobran.</p>
+<p>Las reglas que quedan tienen que ser muy concretas. "Revisa la seguridad" sirve de poco. "Cada tarea nace con su objetivo, su criterio de aceptación y lo que queda fuera" sirve, porque el que viene detrás puede comprobarlo.</p>
+<p>Lo que se mantiene siempre es la comunicación entre los agentes, la parte esencial de todo el proceso. Tiene que ser limpia, y el estado de cada tarea se informa de forma programática, con código. Así el modelo se dedica a lo suyo, que es escribir código de calidad y completar las tareas que tiene asignadas.</p>
+
+<h2>La cadena</h2>
+<p>Cada cambio pasa por los mismos pasos, siempre en el mismo orden.</p>
+<figure><div class="marco"><svg viewBox="0 0 1280 560" role="img" aria-label="La cadena de ocho pasos, de Leader a Canary, donde cada paso trabaja con la salida del anterior"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect class="caja" x="25" y="90" width="270" height="150" rx="14" style="stroke:var(--agent);stroke-width:2.5"/><text class="s" x="43" y="128">1</text><text class="t" x="160" y="175" text-anchor="middle" style="font-size:26px">Leader</text><text class="s" x="160" y="210" text-anchor="middle" style="font-size:18px">objetivo y aceptación</text><rect class="caja" x="345" y="90" width="270" height="150" rx="14" style="stroke:var(--agent);stroke-width:2.5"/><text class="s" x="363" y="128">2</text><text class="t" x="480" y="175" text-anchor="middle" style="font-size:26px">Dev</text><text class="s" x="480" y="210" text-anchor="middle" style="font-size:18px">un dev, una tarea</text><rect class="caja" x="665" y="90" width="270" height="150" rx="14" style="stroke:var(--harness);stroke-width:2.5"/><text class="s" x="683" y="128">3</text><text class="t" x="800" y="175" text-anchor="middle" style="font-size:26px">Revisión PR</text><text class="s" x="800" y="210" text-anchor="middle" style="font-size:18px">Security · CQ · Adversarial</text><rect class="caja" x="985" y="90" width="270" height="150" rx="14" style="stroke:var(--harness);stroke-width:2.5"/><text class="s" x="1003" y="128">4</text><text class="t" x="1120" y="175" text-anchor="middle" style="font-size:26px">PR</text><text class="s" x="1120" y="210" text-anchor="middle" style="font-size:18px">con los tres en verde</text><rect class="caja" x="25" y="330" width="270" height="150" rx="14" style="stroke:var(--harness);stroke-width:2.5"/><text class="s" x="43" y="368">5</text><text class="t" x="160" y="415" text-anchor="middle" style="font-size:26px">Bots de producto</text><text class="s" x="160" y="450" text-anchor="middle" style="font-size:18px">Security · CQ · Adversarial</text><rect class="caja" x="345" y="330" width="270" height="150" rx="14" style="stroke:var(--agent);stroke-width:2.5"/><text class="s" x="363" y="368">6</text><text class="t" x="480" y="415" text-anchor="middle" style="font-size:26px">Release candidate</text><text class="s" x="480" y="450" text-anchor="middle" style="font-size:18px">con lo fusionado</text><rect class="caja" x="665" y="330" width="270" height="150" rx="14" style="stroke:var(--stop);stroke-width:2.5"/><text class="s" x="683" y="368">7</text><text class="t" x="800" y="415" text-anchor="middle" style="font-size:26px">Red team</text><text class="s" x="800" y="450" text-anchor="middle" style="font-size:18px">ARTEX ataca la RC</text><rect class="caja" x="985" y="330" width="270" height="150" rx="14" style="stroke:var(--ok);stroke-width:2.5"/><text class="s" x="1003" y="368">8</text><text class="t" x="1120" y="415" text-anchor="middle" style="font-size:26px">Canary</text><text class="s" x="1120" y="450" text-anchor="middle" style="font-size:18px">tráfico pequeño</text><path class="f" d="M297 165H341" marker-end="url(#fl)"/><path class="f" d="M297 405H341" marker-end="url(#fl)"/><path class="f" d="M617 165H661" marker-end="url(#fl)"/><path class="f" d="M617 405H661" marker-end="url(#fl)"/><path class="f" d="M937 165H981" marker-end="url(#fl)"/><path class="f" d="M937 405H981" marker-end="url(#fl)"/><path class="f" d="M1120 242V285H160V326" marker-end="url(#fl)"/><text class="s" x="640" y="40" text-anchor="middle" style="font-size:22px">Cada flecha lleva la salida de un paso a la entrada del siguiente</text><text class="s" x="640" y="530" text-anchor="middle" style="font-size:22px">Puertas humanas: dinero, seguridad y cambios grandes en una funcionalidad</text></svg></div><figcaption>Figura 1. La cadena por la que pasa cada cambio.</figcaption></figure>
+<ol>
+<li><b>Leader.</b> Parte el trabajo en tareas y escribe para cada una su objetivo, su criterio de aceptación y lo que queda fuera.</li>
+<li><b>Dev.</b> Un solo developer por tarea. Escribe el código y las pruebas contra ese criterio.</li>
+<li><b>Revisión a nivel de PR.</b> Tres revisores leen el cambio: Security, Code Quality y uno adversarial que intenta romperlo. Si encuentran algo, vuelve al developer con el hallazgo.</li>
+<li><b>PR.</b> Con los tres en verde se abre la PR.</li>
+<li><b>Bots en la PR, a nivel de producto.</b> Otra vez Security, Code Quality y adversarial, ahora mirando el producto entero, porque un cambio pequeño puede romper algo lejos de donde se escribió.</li>
+<li><b>Release candidate.</b> Con lo fusionado se genera una versión candidata.</li>
+<li><b>Red team.</b> Nuestro red team de agentes, ARTEX, ataca la versión candidata como lo haría alguien de fuera, y estresa las configuraciones.</li>
+<li><b>Canary.</b> Lo que sobrevive sale primero a una parte pequeña del tráfico.</li>
+</ol>
+<p>El secreto está en las flechas. Cada paso trabaja con la salida del anterior. El revisor lee el diff con el criterio de aceptación delante. El developer recibe hallazgos concretos, con su línea. Los bots de producto ven lo que los revisores de la PR ya aprobaron. El red team ataca exactamente la versión que va a salir. Así cada paso sabe más que el anterior, y un error tiene varias oportunidades de quedarse por el camino.</p>
+
+<h2>Un frente, un developer, y la historia entera a la vista</h2>
+<p>Cada frente es una tarea que lleva un solo developer. Eso hace que cada PR cuente una historia completa: la tarea, el código, cada ronda de revisión, cada hallazgo y su arreglo. Yo puedo abrir cualquier PR y ver en qué punto está y por qué, en cualquier momento.</p>
+<p>Hay puertas que solo abrimos los humanos. Las fusiones que tocan dinero, las de seguridad y los cambios grandes en una funcionalidad esperan a que una persona diga que sí. Todo lo demás se prueba, y cada prueba deja su evidencia en la PR.</p>
+
+<h2>El panel</h2>
+<p>Todo esto se ve en un panel: el flujo de cada tarea por la cadena, las estadísticas, la analítica de cuánto tarda cada etapa y cuántas rondas de revisión hacen falta, y el gasto. Este es una copia con datos inventados. Puedes hacer clic en las pestañas, abrir una tarea y ver sus rondas.</p>
+<figure><a href="assets/panel/" target="_blank" rel="noopener"><img src="assets/panel-frentes.png" alt="La pestaña Flow del panel: cada frente de trabajo con todo su recorrido, desde el plan hasta producción" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"></a><figcaption>Figura 2. La pestaña Flow del panel de ejemplo: cada frente de trabajo con su recorrido entero y dónde está ahora. Datos inventados.</figcaption></figure>
+<p><a class="boton" href="assets/panel/" target="_blank" rel="noopener">Abre el panel y juega con él</a></p>
+
+<h2>Lo que te diría antes de que lo intentes</h2>
+<ul>
+<li><b>Escribe las reglas antes que los prompts.</b> Una regla que el siguiente paso puede comprobar vale más que tres párrafos de instrucciones. La contrapartida es que al principio vas más lento, porque cada regla nueva hay que mantenerla.</li>
+<li><b>Un developer por tarea.</b> Si dos agentes tocan lo mismo, la historia de la PR deja de contar algo. Esto te obliga a partir bien el trabajo desde el Leader.</li>
+<li><b>Decide qué puertas son tuyas, y déjalo escrito.</b> Dinero, seguridad y cambios grandes, en mi caso. Cuantas menos, más rápido va el equipo, y más importa que el resto de la cadena esté probada.</li>
+</ul>
+
+<p class="cierre">El modelo lo puedes cambiar mañana. Lo que hace que el equipo entregue es la cadena que le pones alrededor.</p>
+
+</main>
+<footer class="pie">
+  <span>Jose López · Disrupted AI</span>
+  <nav><a href="/es/feed.xml">RSS</a><a href="https://disruptedai.substack.com/">Substack</a><a href="https://github.com/josemlopez">GitHub</a><a href="https://www.linkedin.com/in/jmlop/">LinkedIn</a></nav>
+</footer>
+<script>
+/* Tema claro u oscuro: por defecto el del sistema; el botón lo fija y lo recuerda. Los <style data-tema="oscuro"> de cada artículo siguen la misma elección. */
+(function(){
+  var r=document.documentElement,b=document.getElementById('tema');
+  function aplica(t){
+    if(t){r.setAttribute('data-theme',t);}else{r.removeAttribute('data-theme');}
+    document.querySelectorAll('style[data-tema="oscuro"]').forEach(function(st){
+      st.media=t==='dark'?'all':(t==='light'?'not all':'(prefers-color-scheme: dark)');});
+  }
+
+/* Guardián de contraste (1 nov, Jose: "los colores de las letras a veces hacen que se pierdan"): tras pintar, cualquier
+   texto por debajo de WCAG AA (4,5:1; 3:1 si es grande) pasa a la tinta de marca que más contraste tenga con su fondo. */
+function guardian(){
+  var lum=function(c){var m=c.match(/[\d.]+/g);if(!m)return null;var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+    return {L:.2126*f(+m[0])+.7152*f(+m[1])+.0722*f(+m[2]),a:m[3]===undefined?1:+m[3]}};
+  var fondo=function(el){for(var e=el;e;e=e.parentElement){var l=lum(getComputedStyle(e).backgroundColor);if(l&&l.a>.5)return l.L;}return lum(getComputedStyle(document.body).backgroundColor).L};
+  var cr=function(a,b){return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+  var OSC=lum('rgb(46,40,41)').L,CLA=lum('rgb(237,227,223)').L;
+  document.querySelectorAll('[data-guardian]').forEach(function(e){e.style.removeProperty('color');e.removeAttribute('data-guardian')});
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,vistos=new Set();
+  while(n=w.nextNode()){var el=n.parentElement;if(!el||vistos.has(el)||n.textContent.trim().length<2||el.closest('svg'))continue;vistos.add(el);
+    var cs=getComputedStyle(el),c=lum(cs.color);if(!c)continue;var f=fondo(el),g=parseFloat(cs.fontSize)>=24;
+    if(cr(c.L,f)<(g?3:4.5)){el.style.setProperty('color',cr(OSC,f)>cr(CLA,f)?'#2E2829':'#EDE3DF','important');el.setAttribute('data-guardian','');}}
+}
+  var g=null;try{g=localStorage.getItem('tema');}catch(e){}
+  aplica(g);
+  window.addEventListener('load',function(){setTimeout(guardian,50)});
+  /* dos pasadas: la de 700 ms mira los fondos ya terminados (las transiciones de color duran 300 ms y a los 50 el fondo aún es el del tema viejo) */
+  var repasa=function(){setTimeout(guardian,50);setTimeout(guardian,700)};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',repasa);
+  b&&b.addEventListener('click',function(){
+    var oscuro=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    var t=oscuro?'light':'dark';aplica(t);try{localStorage.setItem('tema',t);}catch(e){}repasa();
+  });
+})();
+</script>
+</body>
+</html>
