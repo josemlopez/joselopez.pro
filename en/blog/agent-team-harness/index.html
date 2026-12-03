@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>851 PRs with a team of agents: the secret is what each one hands to the next · Jose López</title>
-<meta name="description" content="The harness changes with every model. What makes the team ship stays: a fixed chain, concrete rules and clean communication between the agents.">
+<title>851 PRs with a team of agents, and what each one hands to the next · Jose López</title>
+<meta name="description" content="The harness changed with every model, while the chain, the concrete rules and the communication between the agents stayed.">
 <link rel="canonical" href="https://joselopez.pro/en/blog/agent-team-harness/">
 <link rel="alternate" hreflang="en" href="https://joselopez.pro/en/blog/agent-team-harness/"><link rel="alternate" hreflang="es" href="https://joselopez.pro/es/blog/agent-team-harness/"><link rel="alternate" hreflang="x-default" href="https://joselopez.pro/en/blog/agent-team-harness/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="851 PRs with a team of agents: the secret is what each one hands to the next">
-<meta property="og:description" content="The harness changes with every model. What makes the team ship stays: a fixed chain, concrete rules and clean communication between the agents.">
+<meta property="og:title" content="851 PRs with a team of agents, and what each one hands to the next">
+<meta property="og:description" content="The harness changed with every model, while the chain, the concrete rules and the communication between the agents stayed.">
 <meta property="og:url" content="https://joselopez.pro/en/blog/agent-team-harness/">
 <meta property="og:image" content="https://joselopez.pro/en/blog/agent-team-harness/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -77,7 +77,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <nav><a href="/en/blog/">Writing</a><button id="tema" type="button" aria-label="Light / dark" title="Light / dark" style="font:15px Jost,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer">◐</button><a class="idioma" href="/es/blog/agent-team-harness/" hreflang="es" lang="es">ES</a></nav>
 </header>
 <main class="post">
-<p class="meta">3 Dec 2026</p><h1>851 PRs with a team of agents: the secret is what each one hands to the next</h1><p class="dek">The harness changes with every model. What makes the team ship stays: a fixed chain, concrete rules and clean communication between the agents.</p><style>
+<p class="meta">3 Dec 2026</p><h1>851 PRs with a team of agents, and what each one hands to the next</h1><p class="dek">The harness changed with every model, while the chain, the concrete rules and the communication between the agents stayed.</p><style>
 .tldr{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 28px}
 .tldr strong{display:block;font:500 12px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .tldr ul{margin:0;padding-left:20px}
@@ -99,50 +99,50 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 <div class="tldr"><strong>In short</strong>
 <ul>
-<li>Since December last year, my team of agents has merged 851 PRs into the product I work on, 410 of them just in October and November.</li>
+<li>Since December last year my team of agents has merged 851 PRs into the product I work on, 410 of them just in October and November.</li>
 <li>The median time from opening a PR to merging it is 1.9 hours.</li>
-<li>What makes it work is the harness: very concrete rules, a very specific workflow, and every step fed with the output of the step before. At the end you have the dashboard I follow it with, so you can play with it.</li>
+<li>It works because of the harness, with very concrete rules and a very specific workflow where every step is fed with the output of the step before. At the end you have the dashboard I follow it with, so you can play with it.</li>
 </ul></div>
 
 <h2>The harness changes with the model</h2>
-<p>In ten months the team went through Opus 4.6, 4.7, 4.8, Opus 5 and Opus 5.5, and the harness changed with them. I call harness everything the agent doesn't decide: who does what, what it has to deliver, what test it has to pass and who can say yes.</p>
-<p>With Opus 4.6 to 4.8 the harness had to be very specific, sometimes almost for each case. With models like Opus 5.5 or GPT-6.2 Sol it works better the other way around: fewer instructions on how to work, and a very clear process. What they need now is the process, the invariants of the project and a few general rules about what to do and what not to do. Their memory and instruction files are more concrete, give them more freedom and carry few things.</p>
+<p>In ten months the team went through Opus 4.6, 4.7, 4.8, Opus 5 and Opus 5.5, and the harness changed with them. I call harness everything the agent doesn't decide (who does what, what it has to deliver, what test it has to pass and who can say yes).</p>
+<p>With Opus 4.6 to 4.8 the harness had to be very specific, sometimes almost for each case. With models like Opus 5.5 or GPT-6.2 Sol it works better the other way around, fewer instructions on how to work and a very clear process. They need the process, the invariants of the project and a few general rules about what to do and what not, so their memory and instruction files are shorter and more concrete (and they get more freedom).</p>
 <p>I see it as a set of ropes, each one pulling to a different side. When an instruction and a memory contradict each other, the model works worse. So every time the model changes, it's time to check the ropes and remove the ones left over.</p>
-<p>The rules that stay have to be very concrete. "Review the security" helps little. "Every task is born with its goal, its acceptance criteria and what is out of scope" helps, because whoever comes next can check it.</p>
-<p>What always stays is the communication between the agents, the essential part of the whole process. It has to be clean, and the state of every task is reported programmatically, with code. So the model spends its time on its real job, writing quality code and completing the tasks assigned to it.</p>
+<p>The rules that stay have to be very concrete. &quot;Review the security&quot; helps little. What I put now is that every task is born with its goal, its acceptance criteria and what is out of scope, because whoever comes next can check it.</p>
+<p>The communication between the agents always stays, and it has to be clean. The state of every task is reported programmatically, with code. This way the model spends its time writing code and completing the tasks assigned to it.</p>
 
 <h2>The chain</h2>
-<p>Every change goes through the same steps, always in the same order.</p>
+<p>Every change goes through the same steps, always in the same order (boring, I know).</p>
 <figure><div class="marco"><svg viewBox="0 0 1280 560" role="img" aria-label="The eight-step chain, from Leader to Canary, where every step works with the output of the previous one"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect class="caja" x="25" y="90" width="270" height="150" rx="14" style="stroke:var(--agent);stroke-width:2.5"/><text class="s" x="43" y="128">1</text><text class="t" x="160" y="175" text-anchor="middle" style="font-size:26px">Leader</text><text class="s" x="160" y="210" text-anchor="middle" style="font-size:18px">goal and acceptance</text><rect class="caja" x="345" y="90" width="270" height="150" rx="14" style="stroke:var(--agent);stroke-width:2.5"/><text class="s" x="363" y="128">2</text><text class="t" x="480" y="175" text-anchor="middle" style="font-size:26px">Dev</text><text class="s" x="480" y="210" text-anchor="middle" style="font-size:18px">one dev, one task</text><rect class="caja" x="665" y="90" width="270" height="150" rx="14" style="stroke:var(--harness);stroke-width:2.5"/><text class="s" x="683" y="128">3</text><text class="t" x="800" y="175" text-anchor="middle" style="font-size:26px">PR review</text><text class="s" x="800" y="210" text-anchor="middle" style="font-size:18px">Security · CQ · Adversarial</text><rect class="caja" x="985" y="90" width="270" height="150" rx="14" style="stroke:var(--harness);stroke-width:2.5"/><text class="s" x="1003" y="128">4</text><text class="t" x="1120" y="175" text-anchor="middle" style="font-size:26px">PR</text><text class="s" x="1120" y="210" text-anchor="middle" style="font-size:18px">with the three in green</text><rect class="caja" x="25" y="330" width="270" height="150" rx="14" style="stroke:var(--harness);stroke-width:2.5"/><text class="s" x="43" y="368">5</text><text class="t" x="160" y="415" text-anchor="middle" style="font-size:26px">Product bots</text><text class="s" x="160" y="450" text-anchor="middle" style="font-size:18px">Security · CQ · Adversarial</text><rect class="caja" x="345" y="330" width="270" height="150" rx="14" style="stroke:var(--agent);stroke-width:2.5"/><text class="s" x="363" y="368">6</text><text class="t" x="480" y="415" text-anchor="middle" style="font-size:26px">Release candidate</text><text class="s" x="480" y="450" text-anchor="middle" style="font-size:18px">from what was merged</text><rect class="caja" x="665" y="330" width="270" height="150" rx="14" style="stroke:var(--stop);stroke-width:2.5"/><text class="s" x="683" y="368">7</text><text class="t" x="800" y="415" text-anchor="middle" style="font-size:26px">Red team</text><text class="s" x="800" y="450" text-anchor="middle" style="font-size:18px">ARTEX attacks the RC</text><rect class="caja" x="985" y="330" width="270" height="150" rx="14" style="stroke:var(--ok);stroke-width:2.5"/><text class="s" x="1003" y="368">8</text><text class="t" x="1120" y="415" text-anchor="middle" style="font-size:26px">Canary</text><text class="s" x="1120" y="450" text-anchor="middle" style="font-size:18px">small traffic</text><path class="f" d="M297 165H341" marker-end="url(#fl)"/><path class="f" d="M297 405H341" marker-end="url(#fl)"/><path class="f" d="M617 165H661" marker-end="url(#fl)"/><path class="f" d="M617 405H661" marker-end="url(#fl)"/><path class="f" d="M937 165H981" marker-end="url(#fl)"/><path class="f" d="M937 405H981" marker-end="url(#fl)"/><path class="f" d="M1120 242V285H160V326" marker-end="url(#fl)"/><text class="s" x="640" y="40" text-anchor="middle" style="font-size:22px">Every arrow carries the output of one step into the input of the next</text><text class="s" x="640" y="530" text-anchor="middle" style="font-size:22px">Human gates: money, security and big changes in a feature</text></svg></div><figcaption>Figure 1. The chain every change goes through.</figcaption></figure>
 <ol>
-<li><b>Leader.</b> Splits the work into tasks and writes, for each one, its goal, its acceptance criteria and what is out of scope.</li>
-<li><b>Dev.</b> One single developer per task. Writes the code and the tests against those criteria.</li>
-<li><b>Review at PR level.</b> Three reviewers read the change: Security, Code Quality and an adversarial one that tries to break it. If they find something, it goes back to the developer with the finding.</li>
-<li><b>PR.</b> With the three in green, the PR is opened.</li>
-<li><b>Bots in the PR, at product level.</b> Security, Code Quality and adversarial again, now looking at the whole product, because a small change can break something far from where it was written.</li>
-<li><b>Release candidate.</b> A candidate version is built with what was merged.</li>
-<li><b>Red team.</b> Our red team of agents, ARTEX, attacks the candidate version the way someone from outside would, and stresses the configurations.</li>
-<li><b>Canary.</b> What survives goes first to a small part of the traffic.</li>
+<li>The Leader splits the work into tasks and writes, for each one, its goal, its acceptance criteria and what is out of scope.</li>
+<li>One single developer per task writes the code and the tests against those criteria.</li>
+<li>At PR level, three reviewers read the change, Security, Code Quality and an adversarial one that tries to break it. If they find something, it goes back to the developer with the finding.</li>
+<li>With the three in green, the PR is opened.</li>
+<li>In the PR, bots at product level run Security, Code Quality and adversarial again, now looking at the whole product, because a small change can break something far from where it was written.</li>
+<li>A release candidate is built with what was merged.</li>
+<li>Our red team of agents, ARTEX, attacks the candidate version the way someone from outside would, and stresses the configurations.</li>
+<li>Canary. What survives goes first to a small part of the traffic.</li>
 </ol>
-<p>The secret is in the arrows. Every step works with the output of the previous one. The reviewer reads the diff with the acceptance criteria in front. The developer gets concrete findings, with their line. The product bots see what the PR reviewers already approved. The red team attacks exactly the version that is going out. So every step knows more than the one before, and a bug has several chances to get caught along the way.</p>
+<p>For me the important part is the arrows. The reviewer reads the diff with the acceptance criteria in front, the developer gets concrete findings with their line, the product bots see what the PR reviewers already approved and the red team attacks exactly the version that is going out. So every step knows more than the one before, and a bug has several chances to get caught along the way.</p>
 
-<h2>One front, one developer, and the whole story in view</h2>
-<p>Every front is a task that one single developer owns. That makes every PR tell a complete story: the task, the code, every review round, every finding and its fix. I can open any PR and see where it is and why, at any moment.</p>
+<h2>One developer per front</h2>
+<p>Every front is a task that one single developer owns. So in every PR you have the task, the code, every review round, every finding and its fix, and I can open any PR and see where it is and why, at any moment.</p>
 <p>There are gates only we humans open. Merges that touch money, security ones and big changes in a feature wait for a person to say yes. Everything else is tested, and every test leaves its evidence in the PR.</p>
 
 <h2>The dashboard</h2>
-<p>All this can be seen in one dashboard: the flow of every task through the chain, the stats, the analytics of how long each stage takes and how many review rounds are needed, and the spend. This one is a copy with invented data. You can click on the tabs, open a task and see its rounds.</p>
+<p>All this can be seen in one dashboard, with the flow of every task through the chain, the stats, the analytics of how long each stage takes and how many review rounds are needed, and the spend. This one is a copy with invented data, obviously. You can click on the tabs, open a task and see its rounds.</p>
 <figure><a href="assets/panel/" target="_blank" rel="noopener"><img src="assets/panel-frentes.png" alt="The Flow tab of the dashboard: every work front with its whole path, from plan to production" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"></a><figcaption>Figure 2. The Flow tab of the example dashboard: every work front with its whole path and where it is now. Invented data.</figcaption></figure>
 <p><a class="boton" href="assets/panel/" target="_blank" rel="noopener">Open the dashboard and play with it</a></p>
 
 <h2>What I'd tell you before you try it</h2>
-<ul>
-<li><b>Write the rules before the prompts.</b> A rule the next step can check is worth more than three paragraphs of instructions. The flip side is that at the beginning you go slower, because every new rule has to be maintained.</li>
-<li><b>One developer per task.</b> If two agents touch the same thing, the story of the PR stops telling anything. This forces you to split the work well from the Leader.</li>
-<li><b>Decide which gates are yours, and write it down.</b> Money, security and big changes, in my case. The fewer, the faster the team goes, and the more it matters that the rest of the chain is tested.</li>
-</ul>
+<ol>
+<li>Write the rules before the prompts. For me a rule that the next step can check is worth more than three paragraphs of instructions. At the beginning you go slower, yes, because every new rule has to be maintained.</li>
+<li>Give each task one developer. If two agents touch the same thing, the story of the PR stops telling anything, and this forces you to split the work well from the Leader.</li>
+<li>Decide which gates are yours, and write it down. In my case money, security and big changes. The fewer, the faster the team goes, but then the rest of the chain better be well tested.</li>
+</ol>
 
-<p class="cierre">You can change the model tomorrow. What makes the team ship is the chain you put around it.</p>
+<p class="cierre">Start with the chain. The model, you will change it anyway.</p>
 
 </main>
 <footer class="pie">
