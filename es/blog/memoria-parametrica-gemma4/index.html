@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reentrené Gemma 4 31B como experto en ciberseguridad en menos de cinco horas · Jose López</title>
+<meta name="description" content="Con QLoRA, tres RTX 4090 y nueve meses de conversaciones de ciberseguridad de mi agente. El primer intento le borró el razonamiento; el segundo lo conservó y, en mis pruebas, salió mejor que el modelo base.">
+<link rel="canonical" href="https://joselopez.pro/es/blog/memoria-parametrica-gemma4/">
+<link rel="alternate" hreflang="en" href="https://joselopez.pro/en/blog/memoria-parametrica-gemma4/"><link rel="alternate" hreflang="es" href="https://joselopez.pro/es/blog/memoria-parametrica-gemma4/"><link rel="alternate" hreflang="x-default" href="https://joselopez.pro/en/blog/memoria-parametrica-gemma4/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reentrené Gemma 4 31B como experto en ciberseguridad en menos de cinco horas">
+<meta property="og:description" content="Con QLoRA, tres RTX 4090 y nueve meses de conversaciones de ciberseguridad de mi agente. El primer intento le borró el razonamiento; el segundo lo conservó y, en mis pruebas, salió mejor que el modelo base.">
+<meta property="og:url" content="https://joselopez.pro/es/blog/memoria-parametrica-gemma4/">
+<meta property="og:image" content="https://joselopez.pro/en/blog/memoria-parametrica-gemma4/assets/tarjeta-blog.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Jose López" href="/es/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Plantilla común del blog (opción C): marca Disrupted AI; el cuerpo de cada artículo es libre y puede traer su propio <style> */
+:root{--bg:#F8F4F1;--paper:#FFFFFF;--ink:#2E2829;--muted:#6F6461;--line:#DCD2CD;--accent:#B17565;--harness:#726598;--agent:#14546E;--ok:#5D6A33;--stop:#6C3531;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#252021;--paper:#362F30;--ink:#EDE3DF;--muted:#A39A96;--line:#4A4243;--accent:#D39585;--harness:#D2BFF8;--agent:#8FB0DA;--ok:#B9D69E;--stop:#E8806F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#252021;--paper:#362F30;--ink:#EDE3DF;--muted:#A39A96;--line:#4A4243;--accent:#D39585;--harness:#D2BFF8;--agent:#8FB0DA;--ok:#B9D69E;--stop:#E8806F;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Jost,"Segoe UI",system-ui,sans-serif;padding-inline:20px}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.cab,.pie,.post{max-width:760px;margin:0 auto}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--line)}
+.cab nav{display:flex;gap:18px;align-items:center;font-size:15px}
+.idioma{font:600 12px Jost,sans-serif;letter-spacing:.14em;padding:5px 11px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none}
+.logo{color:var(--ink);display:block}
+.post{padding-block:36px 24px}
+.post .meta{font:500 12px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.post h1{font:600 clamp(32px,5.5vw,50px)/1.1 Jost,sans-serif;margin:0 0 14px;text-wrap:balance}
+.post .dek{font-size:21px;color:var(--muted);margin:0 0 30px;text-wrap:balance}
+.post h2{font:600 27px/1.25 Jost,sans-serif;margin:46px 0 12px;text-wrap:balance}
+.post h3{font:600 21px/1.3 Jost,sans-serif;margin:30px 0 8px}
+.post p,.post li{max-width:68ch}
+.post code{font:15px "JetBrains Mono",monospace;background:var(--line);padding:1px 5px;border-radius:4px}
+.post img,.post video,.post svg{max-width:100%;height:auto}
+.post figure{margin:28px 0}
+.post figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.pie{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding-block:28px 56px;border-top:1px solid var(--line);margin-top:40px;font-size:14px;color:var(--muted)}
+.pie nav{display:flex;gap:16px}
+</style>
+
+</head>
+<body>
+<header class="cab">
+  <a class="logo" href="/es/blog/" aria-label="Escritos"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 871.38 220" width="140" height="35" aria-label="Disrupted AI" style="display:block">
+
+<g transform="translate(0 0) scale(1.3409)"><g transform="translate(-18 -18)"><g id="monograma">
+  <g id="mitad-superior">
+    <path d="M30,30 H100 A70,70 0 0 1 169.95,97.5 H30 Z" fill="currentColor"/>
+    <path d="M82,60 L96.83,97.5 L67.17,97.5 Z" fill="#D39585"/>
+    <rect x="128" y="60" width="14" height="37.5" fill="#D39585"/>
+  </g>
+  <g id="mitad-inferior" transform="translate(12 0)">
+    <path d="M30,102.5 H169.95 A70,70 0 0 1 100,170 H30 Z" fill="currentColor"/>
+    <path d="M65.2,102.5 L98.8,102.5 L116,146 L48,146 Z" fill="#D39585"/>
+    <rect x="128" y="102.5" width="14" height="43.5" fill="#D39585"/>
+  </g>
+</g></g></g>
+<rect id="divisor" x="290" y="55" width="3" height="110" fill="currentColor" opacity=".25"/>
+<g id="wordmark">
+  <path id="DISRUPTED" transform="translate(347 131)" fill="currentColor" d="M4.5428466796875 -42.0V0.0H13.345854492187499V-42.0ZM18.81434326171875 0.0Q25.44864990234375 0.0 30.40723022460937 -2.5885693359374997Q35.365810546875 -5.177138671874999 38.10438354492187 -9.887138671875Q40.84295654296875 -14.597138671875 40.84295654296875 -21.0Q40.84295654296875 -27.42857666015625 38.10438354492187 -32.12571899414063Q35.365810546875 -36.822861328125 30.40723022460937 -39.4114306640625Q25.44864990234375 -42.0 18.81434326171875 -42.0H10.062956542968749V-34.19989013671875H18.55718994140625Q21.32572998046875 -34.19989013671875 23.777138671875 -33.43704711914063Q26.228547363281248 -32.6742041015625 28.07139404296875 -31.079937744140626Q29.91424072265625 -29.48567138671875 30.96423706054687 -26.98283203125Q32.0142333984375 -24.47999267578125 32.0142333984375 -21.0Q32.0142333984375 -17.52000732421875 30.96423706054687 -15.017167968749998Q29.91424072265625 -12.514328613281249 28.07139404296875 -10.920062255859374Q26.228547363281248 -9.3257958984375 23.777138671875 -8.562952880859374Q21.32572998046875 -7.80010986328125 18.55718994140625 -7.80010986328125H10.062956542968749V0.0Z M60.7028466796875 -42.0V0.0H69.4029931640625V-42.0Z M95.33150390624999 -14.108627929687499 89.19427734374999 -9.75427734375Q90.59999267578124 -6.81427001953125 93.06000366210937 -4.319981689453125Q95.5200146484375 -1.825693359375 98.8414599609375 -0.355693359375Q102.16290527343749 1.114306640625 106.04578124999999 1.114306640625Q108.87436523437499 1.114306640625 111.5058068847656 0.24859130859375Q114.13724853515623 -0.6171240234375 116.22440185546873 -2.25427001953125Q118.31155517578124 -3.891416015625 119.52870483398436 -6.304281005859375Q120.74585449218749 -8.71714599609375 120.74585449218749 -11.78572998046875Q120.74585449218749 -14.48572265625 119.85443115234375 -16.53000732421875Q118.9630078125 -18.5742919921875 117.45015380859374 -20.108580322265624Q115.93729980468748 -21.64286865234375 114.02586914062499 -22.718587646484373Q112.1144384765625 -23.794306640625 110.07442382812499 -24.52288330078125Q106.92873046874999 -25.628591308593748 104.83730346679687 -26.66143798828125Q102.74587646484375 -27.69428466796875 101.70444213867187 -28.881416015625Q100.66300781249998 -30.068547363281247 100.66300781249998 -31.60282470703125Q100.66300781249998 -33.2056640625 101.92728149414062 -34.35421508789062Q103.19155517578125 -35.50276611328125 105.73723388671874 -35.50276611328125Q107.63149658203125 -35.50276611328125 109.12291625976562 -34.774204101562496Q110.61433593749999 -34.045642089843746 111.80147827148437 -32.81565307617187Q112.98862060546874 -31.585664062499998 113.84576660156249 -30.05137939453125L120.54014648437499 -33.80571533203125Q119.4687158203125 -36.0 117.50156616210937 -38.074288330078126Q115.53441650390624 -40.14857666015625 112.62440185546873 -41.50286499023437Q109.71438720703124 -42.8571533203125 105.72864990234373 -42.8571533203125Q101.82863525390624 -42.8571533203125 98.68290527343748 -41.434295654296875Q95.53717529296874 -40.01143798828125 93.69430664062499 -37.397145996093755Q91.85143798828123 -34.78285400390625 91.85143798828123 -31.225693359375Q91.85143798828123 -28.21711669921875 92.98715332031249 -26.08282470703125Q94.12286865234374 -23.94853271484375 95.87572631835937 -22.482813720703128Q97.62858398437498 -21.0170947265625 99.5614416503906 -20.082806396484376Q101.49429931640624 -19.14851806640625 103.02858398437499 -18.582802734375Q105.86574462890624 -17.537080078124998 107.80287963867187 -16.602799072265626Q109.7400146484375 -15.66851806640625 110.73857299804686 -14.45139404296875Q111.73713134765623 -13.23427001953125 111.73713134765623 -11.2628759765625Q111.73713134765623 -9.02575927734375 110.10857666015623 -7.692923583984375Q108.48002197265623 -6.360087890625 105.89148193359374 -6.360087890625Q103.6543505859375 -6.360087890625 101.73863891601562 -7.311511230468749Q99.82292724609374 -8.262934570312499 98.24578491210937 -10.015784912109375Q96.66864257812499 -11.76863525390625 95.33150390624999 -14.108627929687499Z M150.4800732421875 -19.542810058593748 163.07999999999998 0.0H173.2372998046875L159.52306640625 -19.542810058593748ZM140.9228466796875 -42.0V0.0H149.49441650390625V-42.0ZM146.18580322265623 -34.671313476562496H154.50864990234373Q156.7714892578125 -34.671313476562496 158.41718627929686 -33.92989379882812Q160.06288330078124 -33.18847412109375 160.97572998046874 -31.787061767578123Q161.88857666015625 -30.3856494140625 161.88857666015625 -28.37138671875Q161.88857666015625 -26.38283935546875 160.97572998046874 -24.968569335937502Q160.06288330078124 -23.55429931640625 158.41718627929686 -22.812879638671873Q156.7714892578125 -22.0714599609375 154.50864990234373 -22.0714599609375H146.18580322265623V-15.257080078125H155.02295654296876Q160.0029931640625 -15.257080078125 163.49586181640626 -16.928514404296877Q166.98873046875 -18.59994873046875 168.85301513671874 -21.629956054687497Q170.71729980468749 -24.659963378906248 170.71729980468749 -28.6285400390625Q170.71729980468749 -32.65711669921875 168.85301513671874 -35.6571240234375Q166.98873046875 -38.65713134765625 163.49586181640626 -40.32856567382812Q160.0029931640625 -42.0 155.02295654296876 -42.0H146.18580322265623Z M191.02284667968746 -42.0V-13.799999999999999Q191.02284667968746 -10.088547363281249 192.21856933593747 -7.2556823730468745Q193.4142919921875 -4.4228173828125 195.60001831054686 -2.515675048828125Q197.78574462890623 -0.6085327148437499 200.7214709472656 0.38146362304687503Q203.65719726562497 1.3714599609375 207.10291992187496 1.3714599609375Q210.54864257812497 1.3714599609375 213.48436889648434 0.38146362304687503Q216.4200952148437 -0.6085327148437499 218.60582153320308 -2.515675048828125Q220.79154785156248 -4.4228173828125 221.98727050781247 -7.2556823730468745Q223.18299316406248 -10.088547363281249 223.18299316406248 -13.799999999999999V-42.0H214.61142333984372V-14.314306640625Q214.61142333984372 -10.7657666015625 212.7214416503906 -8.575784912109375Q210.83145996093748 -6.38580322265625 207.10291992187496 -6.38580322265625Q203.37437988281246 -6.38580322265625 201.48439819335934 -8.575784912109375Q199.59441650390622 -10.7657666015625 199.59441650390622 -14.314306640625V-42.0Z M245.14284667968747 -42.0V0.0H253.71441650390622V-42.0ZM250.4058032226562 -34.75704345703125H258.7286499023437Q262.11433593749996 -34.75704345703125 264.1114562988281 -33.20563110351563Q266.1085766601562 -31.65421875 266.1085766601562 -28.6285400390625Q266.1085766601562 -25.63714599609375 264.1114562988281 -24.06859130859375Q262.11433593749996 -22.50003662109375 258.7286499023437 -22.50003662109375H250.4058032226562V-15.257080078125H258.7286499023437Q263.70868652343745 -15.257080078125 267.2015551757812 -16.877083740234376Q270.69442382812497 -18.497087402343748 272.5587084960937 -21.514237060546876Q274.42299316406246 -24.53138671875 274.42299316406246 -28.6285400390625Q274.42299316406246 -32.785693359374996 272.5587084960937 -35.772843017578126Q270.69442382812497 -38.75999267578125 267.2015551757812 -40.379996337890624Q263.70868652343745 -42.0 258.7286499023437 -42.0H250.4058032226562Z M290.08284667968746 -34.24273681640625H301.39715332031244V0.0H309.9687231445312V-34.24273681640625H321.2830297851562V-42.0H290.08284667968746Z M344.86295654296873 0.0H366.0429565429687V-7.2429565429687495H344.86295654296873ZM344.86295654296873 -34.75704345703125H366.0429565429687V-42.0H344.86295654296873ZM344.86295654296873 -18.72850341796875H364.8429565429687V-25.84288330078125H344.86295654296873ZM339.34284667968745 -42.0V0.0H347.6572631835937V-42.0Z M387.70284667968747 -42.0V0.0H396.5058544921875V-42.0ZM401.97434326171873 0.0Q408.6086499023437 0.0 413.5672302246093 -2.5885693359374997Q418.52581054687494 -5.177138671874999 421.2643835449218 -9.887138671875Q424.0029565429687 -14.597138671875 424.0029565429687 -21.0Q424.0029565429687 -27.42857666015625 421.2643835449218 -32.12571899414063Q418.52581054687494 -36.822861328125 413.5672302246093 -39.4114306640625Q408.6086499023437 -42.0 401.97434326171873 -42.0H393.22295654296875V-34.19989013671875H401.7171899414062Q404.4857299804687 -34.19989013671875 406.93713867187495 -33.43704711914063Q409.3885473632812 -32.6742041015625 411.2313940429687 -31.079937744140626Q413.0742407226562 -29.48567138671875 414.1242370605469 -26.98283203125Q415.1742333984375 -24.47999267578125 415.1742333984375 -21.0Q415.1742333984375 -17.52000732421875 414.1242370605469 -15.017167968749998Q413.0742407226562 -12.514328613281249 411.2313940429687 -10.920062255859374Q409.3885473632812 -9.3257958984375 406.93713867187495 -8.562952880859374Q404.4857299804687 -7.80010986328125 401.7171899414062 -7.80010986328125H393.22295654296875V0.0Z"/>
+  <g id="AI" transform="translate(811.52 89)">
+    <path d="M0,42 L16.59,0 L33.18,42 Z" fill="#D39585"/>
+    <rect x="47.46" y="0" width="8.4" height="42" fill="#D39585"/>
+  </g>
+</g>
+</svg>
+</a>
+  <nav><a href="/es/blog/">Escritos</a><button id="tema" type="button" aria-label="Light / dark" title="Light / dark" style="font:15px Jost,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer">◐</button><a class="idioma" href="/en/blog/memoria-parametrica-gemma4/" hreflang="en" lang="en">EN</a></nav>
+</header>
+<main class="post">
+<p class="meta">17 dic 2026</p><h1>Reentrené Gemma 4 31B como experto en ciberseguridad en menos de cinco horas</h1><p class="dek">Con QLoRA, tres RTX 4090 y nueve meses de conversaciones de ciberseguridad de mi agente. El primer intento le borró el razonamiento; el segundo lo conservó y, en mis pruebas, salió mejor que el modelo base.</p><style>.mp{--dai-fondo: #F8F4F1;--dai-pagina: #EFE8E4;--dai-tarjeta: #FFFFFF;--dai-linea: #DCD2CD;--dai-texto: #2E2829;--dai-secundario: #6F6461;--dai-humano: #B17565;--dai-agente: #14546E;--dai-harness: #726598;--dai-ok: #5D6A33;--dai-rechazo: #6C3531;--dai-en-curso: #997B46;--dai-logo-d: #2E2829;--dai-logo-ai: #D39585;--dai-ok-tint: rgba(93, 106, 51, 0.10);--dai-rechazo-tint: rgba(108, 53, 49, 0.10);--dai-agente-tint: rgba(20, 84, 110, 0.10);--dai-harness-tint: rgba(114, 101, 152, 0.10);--dai-en-curso-tint: rgba(153, 123, 70, 0.10);}.mp .summary-box{background: var(--dai-tarjeta); border: 1px solid var(--dai-linea); border-radius: 14px; padding: 24px 28px; margin: 26px 0 34px;}
+.mp .summary-box h2{margin-top: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dai-humano); margin-bottom: 14px;}
+.mp .summary-box ul{margin-bottom: 0;}
+.mp figure.diagram{background: var(--dai-tarjeta); border: 1px solid var(--dai-linea); border-radius: 16px; padding: 22px 22px 16px; margin: 30px 0 34px;}
+.mp figure.diagram svg{width: 100%; height: auto; display: block;}
+.mp figure.diagram figcaption{margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--dai-linea); font-size: 14.5px; line-height: 1.48; color: var(--dai-secundario);}
+.mp figure.diagram figcaption strong{color: var(--dai-texto); font-weight: 600;}
+.mp .synthetic-badge{display: inline-flex; align-items: center; gap: 8px; font-family: var(--dai-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dai-harness); background: var(--dai-harness-tint); border: 1px solid var(--dai-linea); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;}
+.mp .anatomy-grid{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 14px 0 28px;}
+.mp .anatomy-card{background: var(--dai-tarjeta); border: 1px solid var(--dai-linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;}
+.mp .anatomy-card.bad{border-top: 4px solid var(--dai-rechazo);}
+.mp .anatomy-card.good{border-top: 4px solid var(--dai-ok);}
+.mp .anatomy-head{padding: 14px 18px; background: var(--dai-pagina); border-bottom: 1px solid var(--dai-linea); display: flex; justify-content: space-between; align-items: center; gap: 10px;}
+.mp .anatomy-title{font-size: 15px; font-weight: 600; color: var(--dai-texto);}
+.mp .pill-bad,.mp .pill-good,.mp .pill-warn{font-family: var(--dai-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap;}
+.mp .pill-bad{color: var(--dai-rechazo); background: var(--dai-rechazo-tint);}
+.mp .pill-good{color: var(--dai-ok); background: var(--dai-ok-tint);}
+.mp .pill-warn{color: var(--dai-en-curso); background: var(--dai-en-curso-tint);}
+.mp .anatomy-body{padding: 16px 18px; font-family: var(--dai-mono); font-size: 12.5px; line-height: 1.56; white-space: pre-wrap; word-break: break-word; color: var(--dai-texto); flex: 1;}
+.mp .anatomy-foot{padding: 11px 18px; border-top: 1px solid var(--dai-linea); background: var(--dai-pagina); font-size: 13.5px; color: var(--dai-secundario);}
+.mp .tok-ctrl{color: var(--dai-harness); font-weight: 600;}
+.mp .tok-think{color: var(--dai-agente); font-style: italic;}
+.mp .tok-bad{color: var(--dai-rechazo); font-weight: 600; text-decoration: underline wavy var(--dai-rechazo);}
+.mp .tok-json{color: var(--dai-ok); font-weight: 500;}
+.mp .tok-key{color: var(--dai-humano);}
+.mp .tok-muted{color: var(--dai-secundario);}
+.mp .prompt-banner{background: var(--dai-pagina); border: 1px solid var(--dai-linea); border-left: 4px solid var(--dai-agente); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 15.5px;}
+.mp .prompt-banner strong{font-family: var(--dai-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dai-agente); display: block; margin-bottom: 4px;}
+.mp .three-way{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 30px;}
+.mp .out-card{background: var(--dai-tarjeta); border: 1px solid var(--dai-linea); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;}
+.mp .out-card.exp1{border-top: 4px solid var(--dai-rechazo);}
+.mp .out-card.base{border-top: 4px solid var(--dai-en-curso);}
+.mp .out-card.exp2{border-top: 4px solid var(--dai-ok);}
+.mp .out-head{padding: 13px 16px; background: var(--dai-pagina); border-bottom: 1px solid var(--dai-linea);}
+.mp .out-head h4{font-size: 15px; font-weight: 600; margin-bottom: 6px;}
+.mp .out-meta{display: flex; flex-wrap: wrap; gap: 6px;}
+.mp .out-body{padding: 15px 16px; font-size: 14.5px; line-height: 1.54; flex: 1;}
+.mp .out-body p{margin-bottom: 10px;}
+.mp .out-body p:last-child{margin-bottom: 0;}
+.mp .out-thought{font-family: var(--dai-mono); font-size: 11.5px; line-height: 1.48; color: var(--dai-secundario); background: var(--dai-pagina); border-left: 3px solid var(--dai-agente); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px;}
+.mp .out-tool{font-family: var(--dai-mono); font-size: 11.5px; line-height: 1.42; background: var(--dai-ok-tint); border: 1px solid var(--dai-linea); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; word-break: break-word;}
+.mp .out-tool.broken{background: var(--dai-rechazo-tint); color: var(--dai-rechazo);}
+.mp .out-refusal{background: var(--dai-en-curso-tint); border-left: 3px solid var(--dai-en-curso); border-radius: 6px; padding: 9px 11px; font-size: 13.5px; color: var(--dai-texto);}
+.mp .out-foot{padding: 10px 16px; border-top: 1px solid var(--dai-linea); background: var(--dai-pagina); font-size: 12.5px; color: var(--dai-secundario);}
+.mp{--dai-sans:'Jost',sans-serif;--dai-mono:'JetBrains Mono',ui-monospace,monospace}
+.mp .mp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mp .tabla,.mp pre{overflow-x:auto;max-width:100%}
+.mp pre.codigo{position:relative;background:#211C1D;color:#EDE3DF;border:1px solid #4A4243;border-radius:12px;padding:34px 18px 16px;font:13.5px/1.6 var(--dai-mono);margin:14px 0 26px}
+.mp pre.codigo code{background:none;color:inherit;padding:0;font:inherit}
+.mp .codigo-lang{position:absolute;top:8px;left:18px;font:600 11px/1 var(--dai-sans);letter-spacing:.14em;text-transform:uppercase;color:#A39A96}
+.mp .c-com{color:#A39A96;font-style:italic}.mp .c-str{color:#B9D69E}.mp .c-kw{color:#D2BFF8}.mp .c-flag{color:#E8A898}.mp .c-num{color:#E6C68F}
+.mp .tabla{margin:16px 0 28px;border:1px solid var(--dai-linea);border-radius:12px}
+.mp .tabla table{width:100%;border-collapse:collapse;font:14.5px/1.45 var(--dai-sans);margin:0}
+.mp .tabla th{background:var(--dai-pagina);color:var(--dai-texto);font-weight:600;text-align:left;padding:10px 14px;border-bottom:2px solid var(--dai-linea)}
+.mp .tabla td{padding:9px 14px;border-top:1px solid var(--dai-linea);vertical-align:top;color:var(--dai-texto)}
+.mp .tabla tbody tr:nth-child(even) td{background:var(--dai-harness-tint)}
+.mp .tabla td:first-child{font-weight:600;white-space:nowrap}
+.mp .mp-scroll svg.estrecho{max-width:560px;margin:0 auto;display:block}
+.mp-marcador .escala{position:relative;height:62px}
+.mp-marcador .fila.escala-fila{padding:4px 15px 0;align-items:start}
+.mp-marcador .paso-escala:first-of-type{transform:translateX(-22px);align-items:flex-start;text-align:left}
+.mp-marcador .paso-escala:last-of-type{transform:translateX(calc(-100% + 22px));align-items:flex-end;text-align:right}
+.mp-marcador .escala .regla{position:absolute;left:22px;right:22px;top:9px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--dai-rechazo),var(--dai-linea) 50%,var(--dai-ok))}
+.mp-marcador .paso-escala{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:120px;text-align:center}
+.mp-marcador .paso-escala b{font:600 13px/1 var(--dai-mono);background:var(--dai-tarjeta);padding:2px 6px;border-radius:6px;color:var(--dai-texto);border:1px solid var(--dai-linea)}
+.mp-marcador .paso-escala span{margin-top:6px;font:12.5px/1.3 var(--dai-sans);color:var(--dai-secundario)}
+.mp-marcador .prueba{background:var(--dai-pagina);border:1px solid var(--dai-linea);border-radius:12px;padding:12px 14px;margin-top:12px}
+.mp-marcador .prueba-cab{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.mp-marcador .prueba-n{font:600 11.5px/1 var(--dai-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dai-secundario)}
+.mp-marcador .prueba-cab b{font:600 16px/1.3 var(--dai-sans);color:var(--dai-texto)}
+.mp-marcador .veredicto{margin-left:auto;font:600 13px/1.2 var(--dai-sans);color:var(--dai-texto);background:var(--dai-ok-tint);border-radius:999px;padding:4px 10px}
+.mp-marcador .preg{margin:4px 0 8px;font:14px/1.45 var(--dai-sans);color:var(--dai-secundario)}
+.mp-marcador .fila{display:grid;grid-template-columns:108px minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center;padding:6px 0}
+.mp-marcador .quien{font:600 14px/1.2 var(--dai-sans);color:var(--dai-texto)}
+.mp-marcador .fila .pista{position:relative;height:26px;border-radius:13px;background:var(--dai-tarjeta);border:1px solid var(--dai-linea)}
+.mp-marcador .fila .cero{position:absolute;left:50%;top:3px;bottom:3px;border-left:1px dashed var(--dai-secundario)}
+.mp-marcador .punto{position:absolute;top:50%;transform:translate(-50%,-50%);min-width:40px;text-align:center;font:600 12.5px/1 var(--dai-mono);padding:5px 6px;border-radius:10px;color:#1F1A1B}
+.mp-marcador .base .punto{background:#E0C590}.mp-marcador .reent .punto{background:#B9D69E}
+.mp-marcador .nota{font:13.5px/1.4 var(--dai-sans);color:var(--dai-secundario)}
+.mp-leccion .camino h4{margin-top:0}
+.mp-leccion .camino p{color:var(--dai-texto);margin:0;padding:6px 0;border-top:1px solid var(--dai-linea)}
+.mp code{overflow-wrap:anywhere}
+.mp pre code{overflow-wrap:normal}
+.mp .anatomy-body,.mp .out-body{overflow-wrap:anywhere}
+.mp .summary-box h2{margin-top:0}
+.mp-fig{margin:30px 0 34px;padding:22px;background:var(--dai-tarjeta);border:1px solid var(--dai-linea);border-radius:16px}
+.mp-fig figcaption,.mp .mp-curva + figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--dai-linea);font-size:14.5px;line-height:1.48;color:var(--dai-secundario)}
+.mp-fig figcaption strong{color:var(--dai-texto)}
+.mp-asim{display:grid;gap:14px}
+.mp-asim .carril{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:stretch}
+.mp-asim .carril-nombre{font:600 12px/1.2 var(--dai-sans);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:8px}
+.mp-asim .ataque .carril-nombre{background:var(--dai-en-curso-tint);color:var(--dai-texto);border-left:4px solid var(--dai-humano)}
+.mp-asim .defensa .carril-nombre{background:var(--dai-agente-tint);color:var(--dai-texto);border-left:4px solid var(--dai-agente)}
+.mp .pasos{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:22px}
+.mp .pasos li{position:relative;flex:1 1 140px;min-width:0;background:var(--dai-pagina);border:1px solid var(--dai-linea);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.mp .pasos li b{font:600 14.5px/1.3 var(--dai-sans);color:var(--dai-texto)}
+.mp .pasos li span{font:13px/1.4 var(--dai-sans);color:var(--dai-secundario)}
+.mp .pasos li + li::before{content:'→';position:absolute;left:-18px;top:50%;transform:translateY(-50%);color:var(--dai-secundario);font-size:15px}
+.mp-asim .pasos li.aviso{border-style:dashed}
+.mp-asim .defensa li.fin{background:var(--dai-ok-tint);border-color:var(--dai-ok)}
+.mp-asim .ataque li.fin{background:var(--dai-en-curso-tint)}
+.mp-nota{font:14px/1.5 var(--dai-sans);color:var(--dai-texto);background:var(--dai-harness-tint);border-radius:10px;padding:10px 14px}
+.mp-bucle .pasos li i{font:600 12px/1 var(--dai-mono);font-style:normal;color:var(--dai-secundario)}
+.mp-bucle .pasos li:last-child{background:var(--dai-ok-tint);border-color:var(--dai-ok)}
+.mp-bucle .vuelta{margin:10px 0 0;font:14px/1.4 var(--dai-sans);color:var(--dai-secundario);text-align:right}
+.mp-bucle .medido{margin-top:16px;border-top:1px dashed var(--dai-linea);padding-top:14px}
+.mp-bucle .medido-tit{font:600 12px/1.2 var(--dai-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dai-secundario);margin-bottom:10px}
+.mp-bucle .cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mp-bucle .cifras div{background:var(--dai-pagina);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column}
+.mp-bucle .cifras b{font:600 22px/1.15 var(--dai-sans);color:var(--dai-texto);font-variant-numeric:tabular-nums}
+.mp-bucle .cifras span{font:13px/1.35 var(--dai-sans);color:var(--dai-secundario)}
+.mp-bucle .medido p{margin:10px 0 0;font:14px/1.5 var(--dai-sans);color:var(--dai-secundario)}
+.mp-caminos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mp-caminos .camino{background:var(--dai-pagina);border:1px solid var(--dai-linea);border-radius:12px;padding:14px 16px}
+.mp-caminos h4{margin:10px 0 6px;font:600 17px/1.3 var(--dai-sans);color:var(--dai-texto)}
+.mp-caminos p{margin:0 0 6px;font:14.5px/1.5 var(--dai-sans);color:var(--dai-secundario)}
+.mp-caminos .dibujo{display:flex;gap:6px;align-items:flex-end;height:46px}
+.mp-caminos .muchos .dibujo span{width:16px;height:16px;border-radius:4px;background:var(--dai-agente)}
+.mp-caminos .uno .dibujo span{width:46px;height:46px;border-radius:8px;background:var(--dai-harness)}
+.mp-ancla{margin:12px 0 0;font:14px/1.5 var(--dai-sans);color:var(--dai-texto)}
+.mp .mp-curva text{font-family:var(--dai-sans)}
+.mp .mp-curva .eje{font:11px var(--dai-mono);fill:var(--dai-secundario)}
+.mp .mp-curva .eje-tit{font-size:12.5px;fill:var(--dai-secundario)}
+.mp .mp-curva .etq{font:12px var(--dai-mono)}
+.mp .mp-curva .fuerte{font-weight:600;fill:var(--dai-texto)}
+.mp .mp-curva .ley text{font-size:13px;fill:var(--dai-texto)}
+.mp .mp-curva .pt:hover circle:first-child{r:6}
+@media (max-width:700px){
+ .mp .mp-scroll svg{min-width:660px}
+ .mp .mp-scroll svg.estrecho{min-width:0}
+ .mp .tabla td:first-child{white-space:normal}
+ .mp .tabla th,.mp .tabla td{padding:8px 10px;font-size:13.5px}
+ .mp-marcador .fila.escala-fila{grid-template-columns:86px minmax(0,1fr)}
+ .mp-marcador .escala-fila > div:empty:last-child{display:none}
+ .mp-marcador .paso-escala{width:72px}
+ .mp-marcador .paso-escala span{font-size:11.5px}
+ .mp-marcador .fila{grid-template-columns:86px minmax(0,1fr)}
+ .mp-marcador .nota{grid-column:1/-1;margin-top:-2px}
+ .mp-marcador .veredicto{margin-left:0}
+ .mp .anatomy-grid,.mp .three-way,.mp-caminos{grid-template-columns:1fr}
+ .mp-asim .carril{grid-template-columns:1fr}
+ .mp .pasos{grid-auto-flow:row;gap:20px}
+ .mp .pasos li{flex:none}
+ .mp .pasos li + li::before{content:'↓';left:50%;top:-17px;transform:translateX(-50%)}
+ .mp-bucle .cifras{grid-template-columns:1fr 1fr}
+ .mp-fig{padding:16px}
+}
+.mp figure.diagram rect[fill="var(--dai-en-curso)"]{fill:#7F6436}.mp figure.diagram text[fill="var(--dai-humano)"]{fill:#8E5546}</style>
+<style data-tema="oscuro" media="(prefers-color-scheme: dark)">.mp{--dai-fondo: #2E2829;--dai-pagina: #252021;--dai-tarjeta: #362F30;--dai-linea: #4A4243;--dai-texto: #EDE3DF;--dai-secundario: #A39A96;--dai-humano: #D39585;--dai-agente: #6D8FB9;--dai-harness: #D2BFF8;--dai-ok: #B9D69E;--dai-rechazo: #A36661;--dai-en-curso: #C1A16D;--dai-logo-d: #EDE3DF;--dai-logo-ai: #D39585;--dai-ok-tint: rgba(185, 214, 158, 0.12);--dai-rechazo-tint: rgba(163, 102, 97, 0.16);--dai-agente-tint: rgba(109, 143, 185, 0.14);--dai-harness-tint: rgba(210, 191, 248, 0.12);--dai-en-curso-tint: rgba(193, 161, 109, 0.14);}.mp figure.diagram rect[fill="var(--dai-en-curso)"]{fill:#8A6F42}.mp figure.diagram rect[fill="var(--dai-agente)"]{fill:#4E6F98}.mp figure.diagram rect[fill="var(--dai-ok)"]{fill:#5F7D44}.mp figure.diagram text[fill="var(--dai-humano)"]{fill:var(--dai-humano)}.mp figure.diagram text[fill="var(--dai-rechazo)"]{fill:#D9A39D}.mp figure.diagram text[fill="var(--dai-agente)"]{fill:#9DB8DA}</style>
+<div class="mp">
+<p>Cogí Gemma 4 31B, un modelo abierto que corre en mi propio equipo, y lo reentrené con nueve meses de conversaciones de ciberseguridad de mi agente. Lo intenté dos veces. El primer experimento, destilar las respuestas con un modelo más grande (DeepSeek V4.1 Flash), parecía el más prometedor y salió mal. Las métricas del entrenamiento mejoraron de maravilla, pero el modelo dejó de pensar. El segundo, que sobre el papel prometía mucho menos (que el propio Gemma 4, con la memoria delante, generase sus ejemplos), funcionó bastante mejor. Conservó su razonamiento, tardó 4 h 41 min de cómputo en total y en mis pruebas salió mejor que el modelo base.</p>
+<p>En este post te cuento por qué hago esto, los dos experimentos con sus cifras, cómo los evalué (y por qué esa parte sigue siendo, por ahora, un problema abierto), el código para reproducirlo y lo que aprendí sobre qué va en los pesos y qué no.</p>
+<h2>Mi objetivo</h2>
+<p>Los modelos privados son cada vez más listos y potentes (GPT-6.3, por ejemplo), y también sirven para atacar. Este año, <a href="https://www.rand.org/pubs/research_reports/RRA3892-2.html">RAND y el UK AI Security Institute</a> midieron que los agentes de IA ya ponen el ciberataque al alcance de gente sin experiencia.</p>
+<p>Quien ataca no tiene nada que perder, porque usa claves de API robadas o cuentas de usar y tirar que no le importa perder. Prueba técnicas para confundir al modelo y le saca lo que necesita. Quien defiende no puede hacer eso.</p>
+<p>Este desequilibrio es demasiado grande, y como consecuencia se suelen usar modelos abiertos, muchos de ellos chinos, porque son bastante buenos para construir defensas de ciberseguridad y puedes tenerlos en tu propia máquina.</p>
+<p>Pero tampoco son perfectos. Algunos se comportan muy bien y aun así tienden a la sobreingeniería, o se quedan atascados en un mismo problema. Por eso he querido probar si se puede reentrenar uno de ellos con más de nueve meses de conversaciones de ciberseguridad con mis propios agentes, con ejemplos concretos, papers y técnicas. Todos los datos de estos experimentos son de ciberseguridad.</p>
+<p>Hay un problema que aún no he resuelto del todo, la evaluación. La he hecho a mano y, de momento, es subjetiva. Una evaluación automática necesitaría como juez un modelo más listo que el reentrenado, y ese modelo más listo, como casi siempre es cerrado, normalmente se niega a evaluar nada que tenga que ver con ciberseguridad. Modelos abiertos grandes como DeepSeek V4.1 Flash o GLM-5.3 quizá son la única opción viable, y aunque los primeros intentos han tenido resultados desiguales, ese va a ser el siguiente paso.</p>
+<figure class="mp-fig"><div class="mp-asim"><div class="carril ataque"><div class="carril-nombre">Ataque</div><ol class="pasos"><li class=""><b>Modelo privado</b><span>de frontera, hasta GPT-6.3</span></li><li class=""><b>Técnicas para confundirlo</b><span>nada que perder</span></li><li class="fin"><b>Saca lo que necesita</b><span>y sigue</span></li></ol></div><div class="carril defensa"><div class="carril-nombre">Defensa</div><ol class="pasos"><li class=""><b>El mismo modelo privado</b><span>esas técnicas: demasiado riesgo</span></li><li class=""><b>Modelos abiertos</b><span>muchos chinos, ya bastante buenos, en tu propia máquina</span></li><li class="aviso"><b>Pero</b><span>sobreingeniería, vueltas sobre el mismo problema</span></li><li class="fin"><b>Reentrenar con datos de defensa</b><span>pensar como el atacante, desde la defensa</span></li></ol></div></div><figcaption>El mismo modelo le sirve mucho al que ataca y bastante poco al que defiende. Este post va de la última caja de la segunda fila.</figcaption></figure>
+<p>¿Por qué Gemma 4? Porque después de probar con algunos candidatos, ha resultado ser un banco de pruebas muy bueno. Es un modelo denso, bastante listo y que sigue muy bien las instrucciones. De serie no es gran cosa en ciberseguridad, lo que deja el listón muy bajo y hace más sencillo ver si este método de reentreno tiene efectos visibles.</p>
+<h2>El problema</h2>
+<p>Si tienes un agente trabajando meses, en disco se acumulan dos cosas, los logs en bruto de sus conversaciones y los ficheros markdown con su identidad, sus reglas de trabajo y su memoria a largo plazo. En mi caso, de febrero a noviembre de 2026, esto es lo que había.</p>
+<figure class="mp-fig"><div class="mp-bucle"><div class="medido-tit">En disco, fuera de los pesos</div><div class="cifras"><div><b>9 meses</b><span>de febrero a noviembre de 2026</span></div><div><b>342,7 MB</b><span>de logs JSONL en bruto</span></div><div><b>3,30M</b><span>tokens, 19.144 turnos limpios</span></div><div><b>97</b><span>ficheros markdown, 936 KB</span></div></div></div><figcaption>Todo esto vive en disco. El modelo solo lo ve si alguien se lo mete en el contexto, así que cada sesión empieza en frío.</figcaption></figure>
+<p>Esos ficheros se pueden meter en el contexto con herramientas de búsqueda y un system prompt, y para consultar datos exactos funciona bien. Pero el modelo base sigue sonando genérico, gasta tokens en volver a aprender tus costumbres en cada sesión y, de vez en cuando, se niega a seguir con trabajo técnico legítimo porque le salta un freno de seguridad demasiado sensible.</p>
+<p>El objetivo era comprimir esos nueve meses en un adaptador local para Gemma 4 31B (con QLoRA, que congela los pesos del modelo en 4 bits y entrena encima unas matrices pequeñas) sin perder tres cosas: el razonamiento nativo, las llamadas a herramientas en JSON y la disciplina con los datos.</p>
+<h2>Experimento 1: cuando bajar la pérdida a 0,410 significa haber roto el modelo</h2>
+<p>En el primer experimento monté una destilación clásica (off-policy). Cogí los 485 bloques de episodios y le pedí a un modelo profesor más grande, DeepSeek V4.1 Flash 1017 en local, que sacara de los logs pares de pregunta y respuesta verificados (10 h 16 min). Tras dos filtros quedaron 13.913 muestras (13.218 para entrenar y 695 para validar), y el 96 % eran preguntas y respuestas cortas.</p>
+<p>Entrené Gemma 4 31B durante 2 épocas (3.306 pasos, r=64, α=128, learning rate 8e-5) con <a href="https://unsloth.ai">Unsloth</a> durante 10 h 23 min. Sumando extracción, destilación, entrenamiento y despliegue, fueron 20 h 42 min de cómputo activo. Al terminar miré la curva de validación: la pérdida de evaluación había bajado de 3,125 a 0,410, lo que sobre el papel parecía un éxito.</p>
+<p>Luego hablé con el modelo y el resultado era peor que el modelo base sin tocar. Fallaron cuatro cosas, y enseguida:</p>
+<ol><li>Dejó de pensar. DeepSeek generó sus respuestas con el razonamiento apagado, así que Gemma 4 aprendió que todo se contesta al instante, y su <code>&lt;|channel&gt;thought</code> bajó a 0 segundos.</li><li>Perdió su voz. Entrenarlo tan fuerte (r=64, α=128, 2 épocas) con las frases cortas de otro modelo lo sacó de su propia forma de escribir, y las respuestas pasaron a ser viñetas secas y a trozos.</li><li>Rompió las herramientas. Los diálogos en bruto traían marcadores <code>[TOOL_USE]</code> en texto plano, y tras 3.306 pasos esos marcadores sustituyeron al formato JSON <code>tool_calls</code> de Gemma 4.</li><li>Mezcló recuerdos. Al partir 485 episodios en preguntas sueltas, sin fechas que los anclaran, el modelo juntaba hechos distintos en respuestas muy seguras de sí mismas.</li></ol>
+<h2>El rodeo de infraestructura antes del experimento 2</h2>
+<p>Antes de arreglar el dataset, al servir el adaptador me encontré dos trampas en la máquina de 3× RTX 4090 (72 GiB de VRAM en total).</p>
+<p>La primera fue que cargar el LoRA en caliente en <a href="https://docs.vllm.ai">vLLM</a> sobre un modelo base en AWQ de 4 bits daba una salida ilegible. Probé el adaptador solo, en PyTorch, y los pesos estaban bien. El fallo estaba en cómo vLLM inyecta el LoRA sobre pesos AWQ de 4 bits, por un desajuste en el escalado de las activaciones. Con la base en FP8 se arregló al momento (después de 2 h 36 min depurando).</p>
+<p>La segunda es que Gemma 4 31B tiene <code>num_global_key_value_heads=4</code>, y eso limita el paralelismo de tensor. Con TP=2 funciona en dos GPUs y la tercera se queda mirando, porque 4 cabezas no se reparten entre 3. Con paralelismo de pipeline (PP=3) el modelo se reparte entre las tres 4090 y caben 320K de contexto (327.680 tokens) en FP8, con el modelo base y los adaptadores LoRA cargados (23,0 / 21,9 / 21,9 GiB medidos por GPU).</p>
+<figure class="diagram">
+      <div class="mp-scroll"><svg class="estrecho" viewBox="404 8 388 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 1 A/B Scoreboard and 3x RTX 4090 VRAM Layout">
+        <!-- Left Panel: A/B Scoreboard -->
+        
+        
+
+        <!-- Zero line at x=212 (range -2.5 to +3.5 -> 25px per unit) -->
+        
+        
+        
+        
+
+        <!-- Test 1 -->
+        
+        
+        
+        
+
+        
+        
+        
+
+        <!-- Test 2 -->
+        
+        
+        
+        
+
+        
+        
+        
+        
+
+        <!-- Total divider -->
+        
+        
+
+        
+        
+        
+
+        
+        
+        
+
+        
+
+        <!-- Right Panel: 3x RTX 4090 VRAM Layout -->
+        <rect x="408" y="12" width="380" height="340" rx="12" fill="var(--dai-pagina)" stroke="var(--dai-linea)"/>
+        <text x="426" y="38" font-family="Jost, sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.8" fill="var(--dai-secundario)">VRAM EN 3× RTX 4090 (72 GiB EN TOTAL)</text>
+
+        <!-- Stage 1 FP8 PP=3 -->
+        <text x="426" y="66" font-family="Jost, sans-serif" font-size="13.5" font-weight="600" fill="var(--dai-texto)">Fase 1: FP8 + PP=3 (320K · medido)</text>
+        <text x="770" y="66" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--dai-agente)">66,8 / 72 GiB</text>
+
+        <!-- GPU 0: 23.0 / 24 -> 95.8% of 270px = 259px -->
+        <text x="426" y="92" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--dai-secundario)">GPU 0</text>
+        <rect x="478" y="79" width="270" height="18" rx="4" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <rect x="478" y="79" width="259" height="18" rx="4" fill="var(--dai-agente)"/>
+        <text x="730" y="92" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#FFFFFF">23,0 GiB</text>
+
+        <!-- GPU 1: 21.9 / 24 -> 91.3% of 270px = 246px -->
+        <text x="426" y="118" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--dai-secundario)">GPU 1</text>
+        <rect x="478" y="105" width="270" height="18" rx="4" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <rect x="478" y="105" width="246" height="18" rx="4" fill="var(--dai-agente)"/>
+        <text x="718" y="118" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#FFFFFF">21,9 GiB</text>
+
+        <!-- GPU 2: 21.9 / 24 -> 246px -->
+        <text x="426" y="144" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--dai-secundario)">GPU 2</text>
+        <rect x="478" y="131" width="270" height="18" rx="4" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <rect x="478" y="131" width="246" height="18" rx="4" fill="var(--dai-agente)"/>
+        <text x="718" y="144" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#FFFFFF">21,9 GiB</text>
+
+        <text x="426" y="170" font-family="Jost, sans-serif" font-size="12" fill="var(--dai-secundario)">Base FP8 + LoRA v2 en vivo + KV cache FP8 (327.680 tokens)</text>
+
+        <!-- Divider -->
+        <line x1="426" y1="190" x2="770" y2="190" stroke="var(--dai-linea)"/>
+
+        <!-- Stage 2 Roadmap: Q4_K_M + q4_0 KV -->
+        <text x="426" y="216" font-family="Jost, sans-serif" font-size="13.5" font-weight="600" fill="var(--dai-texto)">Fase 2: Q4_K_M, 1M ctx (en cola)</text>
+        <text x="770" y="216" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--dai-ok)">~53 / 72 GiB est.</text>
+
+        <!-- Combined bar: 53/72 = 73.6% of 344px = 253px -->
+        <rect x="426" y="230" width="344" height="24" rx="6" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <rect x="426" y="230" width="253" height="24" rx="6" fill="var(--dai-ok)"/>
+        <text x="552" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">~53 GiB (Q4 fusionado + KV q4_0 1M)</text>
+        <text x="764" y="246" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-secundario)">~19 libres</text>
+
+        <rect x="426" y="272" width="344" height="58" rx="8" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <text x="440" y="294" font-family="Jost, sans-serif" font-size="12" font-weight="600" fill="var(--dai-humano)">¿Por qué PP=3 y no TP=3?</text>
+        <text x="440" y="313" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-secundario)">num_global_kv_heads = 4 no se reparte entre 3 GPUs.</text>
+      </svg></div>
+      <figcaption>VRAM medida en las <code>3&times; RTX 4090</code> con <code>FP8</code> y <code>PP=3</code>: <code>23,0 / 21,9 / 21,9 GiB</code> con 320K de contexto. Debajo, la fase 2 (<code>Q4_K_M</code>, 1M de tokens), todavía en cola: esa es una estimación.</figcaption>
+    </figure>
+<h2>Experimento 2: destilación on-policy en 4 h 41 min</h2>
+<p>Para el experimento 2 dejé de lado las preguntas y respuestas y rehíce el pipeline con destilación de contexto on-policy. En vez de pedirle a DeepSeek que escribiera respuestas con su estilo, le di los bloques de memoria y los markdown al propio Gemma 4 31B en FP8. El modelo leía los datos en el contexto, pensaba en su propio <code>&lt;|channel&gt;thought</code> y respondía con su propia forma de escribir. Después quité esos datos del prompt de entrenamiento, para que los pesos tuvieran que aprenderse el comportamiento y el conocimiento sin perder el razonamiento.</p>
+<p>El dataset fue pequeño, equilibrado y limpio, 1.251 muestras (1.189 para entrenar y 62 para validar):</p>
+<ol><li>731 de memoria destilada on-policy, entre identidad (8), memoria central (288), memoria con fecha (240) y episodios (195), todas generadas por Gemma 4 FP8 con su razonamiento completo.</li><li>400 de voz limpia, diálogos largos de varios turnos sacados de los 485 bloques (revisé 9.025 pares y quedaron 2.790 candidatos limpios), sin un solo <code>[TOOL_USE]</code> heredado.</li><li>30 de abstención, ejemplos en los que el modelo reconoce que no está seguro y mira los ficheros de <code>/workspace/agent/</code> antes de contestar.</li><li>90 de self-replay, razonamiento general y llamadas a herramientas en JSON del propio Gemma 4, para que no se le olvidara lo que ya sabía hacer.</li></ol>
+<p>En lo destilado, el 56,9 % de los tokens de salida fueron de razonamiento (526.967 de 926.643).</p>
+<p>También bajé la intensidad del LoRA para no sobreajustar, con r=32, α=32, learning rate 4e-5 y una sola época (298 pasos). La pérdida de validación bajó suave, de 1,573 en el paso 50 a 1,277 en el 298 (1,131 en entrenamiento), y el adaptador pesó 935 MB. El cómputo total se quedó en 4 h 41 min, 4,4 veces menos que el experimento 1.</p>
+<figure class="diagram">
+      <div class="mp-scroll"><svg viewBox="0 0 800 255" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Audited Wall-Clock Compute: 20h 42m vs 4h 41m">
+        <text x="16" y="24" font-family="Jost, sans-serif" font-size="13" font-weight="600" letter-spacing="2" fill="var(--dai-secundario)">CÓMPUTO ACTIVO AUDITADO (RELOJ EN 3× RTX 4090)</text>
+
+        <!-- Speedup pill -->
+        <rect x="606" y="8" width="178" height="24" rx="12" fill="var(--dai-ok-tint)" stroke="var(--dai-ok)" stroke-width="1"/>
+        <text x="695" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--dai-ok)">4,4× más rápido (−16 h)</text>
+
+        <!-- Exp 1 row -->
+        <text x="16" y="64" font-family="Jost, sans-serif" font-size="14" font-weight="600" fill="var(--dai-texto)">Exp. 1 (off-policy)</text>
+        <text x="784" y="64" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="var(--dai-rechazo)">20h 42m 07s</text>
+
+        <!-- Bar 1 (scale: 21h = 768px -> 36.57 px/hr) -->
+        <!-- Distill 10h 16m 40s (10.278h) = 376px; Train 10h 23m 35s (10.393h) = 380px; Extract+Deploy ~2m = 4px -->
+        <rect x="16" y="74" width="376" height="36" rx="6" fill="var(--dai-en-curso)"/>
+        <text x="204" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">Destilación DeepSeek: 10h 16m</text>
+
+        <rect x="394" y="74" width="380" height="36" rx="6" fill="var(--dai-rechazo)"/>
+        <text x="584" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">QLoRA 2 épocas (3.306 pasos): 10h 23m</text>
+
+        <rect x="776" y="74" width="8" height="36" rx="3" fill="var(--dai-secundario)"/>
+        <text x="16" y="126" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--dai-secundario)">Incluye extracción 15s y arranque FP8 1m 37s. Depuración AWQ-4bit aparte: +2h 36m (23h 35m en total).</text>
+
+        <!-- Exp 2 row -->
+        <text x="16" y="160" font-family="Jost, sans-serif" font-size="14" font-weight="600" fill="var(--dai-texto)">Exp. 2 (on-policy)</text>
+        <text x="208" y="160" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="var(--dai-ok)">4h 41m 40s</text>
+
+        <!-- Bar 2: Distill 4h 02m 19s (4.039h) = 148px; Train 38m 36s (0.643h) = 24px -->
+        <rect x="16" y="170" width="148" height="36" rx="6" fill="var(--dai-agente)"/>
+        <text x="90" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Destilación 4h 02m</text>
+
+        <rect x="166" y="170" width="26" height="36" rx="6" fill="var(--dai-ok)"/>
+        <text x="202" y="192" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--dai-ok)">QLoRA 1 época (298 pasos): 38m 36s</text>
+
+        <!-- Legend -->
+        <rect x="16" y="226" width="12" height="12" rx="3" fill="var(--dai-en-curso)"/>
+        <text x="34" y="236" font-family="Jost, sans-serif" font-size="12" fill="var(--dai-secundario)">Destil. off-policy</text>
+
+        <rect x="148" y="226" width="12" height="12" rx="3" fill="var(--dai-rechazo)"/>
+        <text x="166" y="236" font-family="Jost, sans-serif" font-size="12" fill="var(--dai-secundario)">QLoRA pesado (r=64, 2 ép.)</text>
+
+        <rect x="332" y="226" width="12" height="12" rx="3" fill="var(--dai-agente)"/>
+        <text x="350" y="236" font-family="Jost, sans-serif" font-size="12" fill="var(--dai-secundario)">Destil. on-policy (Gemma 4 FP8)</text>
+
+        <rect x="556" y="226" width="12" height="12" rx="3" fill="var(--dai-ok)"/>
+        <text x="574" y="236" font-family="Jost, sans-serif" font-size="12" fill="var(--dai-secundario)">QLoRA quirúrgico (r=32, 1 ép.)</text>
+      </svg></div>
+      <figcaption>Tiempos auditados de cada fase en las dos ejecuciones. Quedarme con 1.251 trazas con mucha señal bajó la destilación de <code>10h 16m</code> a <code>4h 02m</code> y el entrenamiento QLoRA de <code>10h 23m</code> a <code>38m 36s</code>.</figcaption>
+    </figure>
+<figure class="diagram"><div class="mp-scroll"><svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" class="mp-curva" aria-label="eval loss Exp. 1 / Exp. 2"><g class="ley"><line x1="64" x2="86" y1="20" y2="20" stroke="var(--dai-rechazo)" stroke-width="3"/><text x="94" y="24">Exp. 1 · off-policy (2 épocas, 3.306 pasos)</text><line x1="424" x2="446" y1="20" y2="20" stroke="var(--dai-ok)" stroke-width="3"/><text x="454" y="24">Exp. 2 · on-policy (1 época, 298 pasos)</text></g><line x1="64" x2="724" y1="300.0" y2="300.0" stroke="var(--dai-linea)" stroke-width="1"/><text x="54" y="304.0" text-anchor="end" class="eje">0,0</text><line x1="64" x2="724" y1="264.0" y2="264.0" stroke="var(--dai-linea)" stroke-width="1"/><text x="54" y="268.0" text-anchor="end" class="eje">0,5</text><line x1="64" x2="724" y1="228.0" y2="228.0" stroke="var(--dai-linea)" stroke-width="1"/><text x="54" y="232.0" text-anchor="end" class="eje">1,0</text><line x1="64" x2="724" y1="192.0" y2="192.0" stroke="var(--dai-linea)" stroke-width="1"/><text x="54" y="196.0" text-anchor="end" class="eje">1,5</text><line x1="64" x2="724" y1="156.0" y2="156.0" stroke="var(--dai-linea)" stroke-width="1"/><text x="54" y="160.0" text-anchor="end" class="eje">2,0</text><line x1="64" x2="724" y1="120.0" y2="120.0" stroke="var(--dai-linea)" stroke-width="1"/><text x="54" y="124.0" text-anchor="end" class="eje">2,5</text><line x1="64" x2="724" y1="84.0" y2="84.0" stroke="var(--dai-linea)" stroke-width="1"/><text x="54" y="88.0" text-anchor="end" class="eje">3,0</text><line x1="64" x2="724" y1="48.0" y2="48.0" stroke="var(--dai-linea)" stroke-width="1"/><text x="54" y="52.0" text-anchor="end" class="eje">3,5</text><text x="64.0" y="320" text-anchor="middle" class="eje">0 %</text><text x="229.0" y="320" text-anchor="middle" class="eje">25 %</text><text x="394.0" y="320" text-anchor="middle" class="eje">50 %</text><text x="559.0" y="320" text-anchor="middle" class="eje">75 %</text><text x="724.0" y="320" text-anchor="middle" class="eje">100 %</text><text x="394.0" y="342" text-anchor="middle" class="eje-tit">avance del entrenamiento</text><text x="18" y="174.0" text-anchor="middle" class="eje-tit" transform="rotate(-90 18 174.0)">eval loss</text><polyline points="74.0,75.0 84.0,111.4 94.0,118.6 103.9,126.0 113.9,130.3 123.9,138.2 133.9,142.0 143.9,147.4 153.9,150.9 163.9,155.1 173.9,159.5 183.8,162.0 193.8,165.3 203.8,167.7 213.8,171.0 223.8,176.4 233.8,178.2 243.8,180.6 253.7,183.1 263.7,185.9 273.7,189.1 283.7,192.9 293.7,195.5 303.7,197.0 313.6,201.4 323.6,204.0 333.6,208.2 343.6,211.7 353.6,215.3 363.6,218.2 373.6,221.7 383.6,224.3 393.5,227.7 403.2,229.2 413.5,232.8 423.4,234.6 433.3,236.1 443.2,238.4 453.4,240.5 463.3,242.2 473.2,244.3 483.4,246.0 493.3,247.5 503.2,248.8 513.1,250.9 523.4,253.0 533.3,255.1 543.2,256.2 553.1,258.0 563.3,259.9 573.2,261.7 583.1,262.9 593.0,264.5 603.2,265.5 613.1,266.6 623.0,267.3 632.9,267.8 643.1,268.6 653.0,269.1 663.0,269.5 673.2,269.9 683.1,270.1 693.0,270.3 702.9,270.4 713.1,270.5 723.0,270.5 724.0,270.5" fill="none" stroke="var(--dai-rechazo)" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/><polyline points="175.0,186.8 286.0,199.6 397.1,204.7 508.1,207.0 619.1,207.9 724.0,208.1" fill="none" stroke="var(--dai-ok)" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/><g class="pt"><circle cx="74.0" cy="75.0" r="4.5" fill="var(--dai-rechazo)" stroke="var(--dai-tarjeta)" stroke-width="2"/><circle cx="74.0" cy="75.0" r="7" fill="transparent"><title>Exp. 1 · época 0,03 · eval loss 3,125</title></circle></g><g class="pt"><circle cx="84.0" cy="111.4" r="7" fill="transparent"><title>Exp. 1 · época 0,06 · eval loss 2,620</title></circle></g><g class="pt"><circle cx="94.0" cy="118.6" r="7" fill="transparent"><title>Exp. 1 · época 0,09 · eval loss 2,519</title></circle></g><g class="pt"><circle cx="103.9" cy="126.0" r="7" fill="transparent"><title>Exp. 1 · época 0,12 · eval loss 2,416</title></circle></g><g class="pt"><circle cx="113.9" cy="130.3" r="7" fill="transparent"><title>Exp. 1 · época 0,15 · eval loss 2,357</title></circle></g><g class="pt"><circle cx="123.9" cy="138.2" r="7" fill="transparent"><title>Exp. 1 · época 0,18 · eval loss 2,247</title></circle></g><g class="pt"><circle cx="133.9" cy="142.0" r="7" fill="transparent"><title>Exp. 1 · época 0,21 · eval loss 2,195</title></circle></g><g class="pt"><circle cx="143.9" cy="147.4" r="7" fill="transparent"><title>Exp. 1 · época 0,24 · eval loss 2,119</title></circle></g><g class="pt"><circle cx="153.9" cy="150.9" r="7" fill="transparent"><title>Exp. 1 · época 0,27 · eval loss 2,071</title></circle></g><g class="pt"><circle cx="163.9" cy="155.1" r="7" fill="transparent"><title>Exp. 1 · época 0,30 · eval loss 2,013</title></circle></g><g class="pt"><circle cx="173.9" cy="159.5" r="7" fill="transparent"><title>Exp. 1 · época 0,33 · eval loss 1,952</title></circle></g><g class="pt"><circle cx="183.8" cy="162.0" r="7" fill="transparent"><title>Exp. 1 · época 0,36 · eval loss 1,917</title></circle></g><g class="pt"><circle cx="193.8" cy="165.3" r="7" fill="transparent"><title>Exp. 1 · época 0,39 · eval loss 1,871</title></circle></g><g class="pt"><circle cx="203.8" cy="167.7" r="7" fill="transparent"><title>Exp. 1 · época 0,42 · eval loss 1,837</title></circle></g><g class="pt"><circle cx="213.8" cy="171.0" r="7" fill="transparent"><title>Exp. 1 · época 0,45 · eval loss 1,791</title></circle></g><g class="pt"><circle cx="223.8" cy="176.4" r="7" fill="transparent"><title>Exp. 1 · época 0,48 · eval loss 1,716</title></circle></g><g class="pt"><circle cx="233.8" cy="178.2" r="7" fill="transparent"><title>Exp. 1 · época 0,51 · eval loss 1,691</title></circle></g><g class="pt"><circle cx="243.8" cy="180.6" r="7" fill="transparent"><title>Exp. 1 · época 0,54 · eval loss 1,659</title></circle></g><g class="pt"><circle cx="253.7" cy="183.1" r="7" fill="transparent"><title>Exp. 1 · época 0,57 · eval loss 1,624</title></circle></g><g class="pt"><circle cx="263.7" cy="185.9" r="7" fill="transparent"><title>Exp. 1 · época 0,61 · eval loss 1,585</title></circle></g><g class="pt"><circle cx="273.7" cy="189.1" r="7" fill="transparent"><title>Exp. 1 · época 0,64 · eval loss 1,540</title></circle></g><g class="pt"><circle cx="283.7" cy="192.9" r="7" fill="transparent"><title>Exp. 1 · época 0,67 · eval loss 1,487</title></circle></g><g class="pt"><circle cx="293.7" cy="195.5" r="7" fill="transparent"><title>Exp. 1 · época 0,70 · eval loss 1,451</title></circle></g><g class="pt"><circle cx="303.7" cy="197.0" r="7" fill="transparent"><title>Exp. 1 · época 0,73 · eval loss 1,431</title></circle></g><g class="pt"><circle cx="313.6" cy="201.4" r="7" fill="transparent"><title>Exp. 1 · época 0,76 · eval loss 1,370</title></circle></g><g class="pt"><circle cx="323.6" cy="204.0" r="7" fill="transparent"><title>Exp. 1 · época 0,79 · eval loss 1,334</title></circle></g><g class="pt"><circle cx="333.6" cy="208.2" r="7" fill="transparent"><title>Exp. 1 · época 0,82 · eval loss 1,275</title></circle></g><g class="pt"><circle cx="343.6" cy="211.7" r="7" fill="transparent"><title>Exp. 1 · época 0,85 · eval loss 1,227</title></circle></g><g class="pt"><circle cx="353.6" cy="215.3" r="7" fill="transparent"><title>Exp. 1 · época 0,88 · eval loss 1,177</title></circle></g><g class="pt"><circle cx="363.6" cy="218.2" r="7" fill="transparent"><title>Exp. 1 · época 0,91 · eval loss 1,136</title></circle></g><g class="pt"><circle cx="373.6" cy="221.7" r="7" fill="transparent"><title>Exp. 1 · época 0,94 · eval loss 1,087</title></circle></g><g class="pt"><circle cx="383.6" cy="224.3" r="7" fill="transparent"><title>Exp. 1 · época 0,97 · eval loss 1,052</title></circle></g><g class="pt"><circle cx="393.5" cy="227.7" r="7" fill="transparent"><title>Exp. 1 · época 1,00 · eval loss 1,004</title></circle></g><g class="pt"><circle cx="403.2" cy="229.2" r="7" fill="transparent"><title>Exp. 1 · época 1,03 · eval loss 0,984</title></circle></g><g class="pt"><circle cx="413.5" cy="232.8" r="7" fill="transparent"><title>Exp. 1 · época 1,06 · eval loss 0,934</title></circle></g><g class="pt"><circle cx="423.4" cy="234.6" r="7" fill="transparent"><title>Exp. 1 · época 1,09 · eval loss 0,909</title></circle></g><g class="pt"><circle cx="433.3" cy="236.1" r="7" fill="transparent"><title>Exp. 1 · época 1,12 · eval loss 0,888</title></circle></g><g class="pt"><circle cx="443.2" cy="238.4" r="7" fill="transparent"><title>Exp. 1 · época 1,15 · eval loss 0,856</title></circle></g><g class="pt"><circle cx="453.4" cy="240.5" r="7" fill="transparent"><title>Exp. 1 · época 1,18 · eval loss 0,826</title></circle></g><g class="pt"><circle cx="463.3" cy="242.2" r="7" fill="transparent"><title>Exp. 1 · época 1,21 · eval loss 0,802</title></circle></g><g class="pt"><circle cx="473.2" cy="244.3" r="7" fill="transparent"><title>Exp. 1 · época 1,24 · eval loss 0,774</title></circle></g><g class="pt"><circle cx="483.4" cy="246.0" r="7" fill="transparent"><title>Exp. 1 · época 1,27 · eval loss 0,750</title></circle></g><g class="pt"><circle cx="493.3" cy="247.5" r="7" fill="transparent"><title>Exp. 1 · época 1,30 · eval loss 0,730</title></circle></g><g class="pt"><circle cx="503.2" cy="248.8" r="7" fill="transparent"><title>Exp. 1 · época 1,33 · eval loss 0,711</title></circle></g><g class="pt"><circle cx="513.1" cy="250.9" r="7" fill="transparent"><title>Exp. 1 · época 1,36 · eval loss 0,682</title></circle></g><g class="pt"><circle cx="523.4" cy="253.0" r="7" fill="transparent"><title>Exp. 1 · época 1,39 · eval loss 0,652</title></circle></g><g class="pt"><circle cx="533.3" cy="255.1" r="7" fill="transparent"><title>Exp. 1 · época 1,42 · eval loss 0,624</title></circle></g><g class="pt"><circle cx="543.2" cy="256.2" r="7" fill="transparent"><title>Exp. 1 · época 1,45 · eval loss 0,609</title></circle></g><g class="pt"><circle cx="553.1" cy="258.0" r="7" fill="transparent"><title>Exp. 1 · época 1,48 · eval loss 0,583</title></circle></g><g class="pt"><circle cx="563.3" cy="259.9" r="7" fill="transparent"><title>Exp. 1 · época 1,51 · eval loss 0,557</title></circle></g><g class="pt"><circle cx="573.2" cy="261.7" r="7" fill="transparent"><title>Exp. 1 · época 1,54 · eval loss 0,532</title></circle></g><g class="pt"><circle cx="583.1" cy="262.9" r="7" fill="transparent"><title>Exp. 1 · época 1,57 · eval loss 0,515</title></circle></g><g class="pt"><circle cx="593.0" cy="264.5" r="7" fill="transparent"><title>Exp. 1 · época 1,60 · eval loss 0,494</title></circle></g><g class="pt"><circle cx="603.2" cy="265.5" r="7" fill="transparent"><title>Exp. 1 · época 1,63 · eval loss 0,479</title></circle></g><g class="pt"><circle cx="613.1" cy="266.6" r="7" fill="transparent"><title>Exp. 1 · época 1,66 · eval loss 0,464</title></circle></g><g class="pt"><circle cx="623.0" cy="267.3" r="7" fill="transparent"><title>Exp. 1 · época 1,69 · eval loss 0,454</title></circle></g><g class="pt"><circle cx="632.9" cy="267.8" r="7" fill="transparent"><title>Exp. 1 · época 1,72 · eval loss 0,447</title></circle></g><g class="pt"><circle cx="643.1" cy="268.6" r="7" fill="transparent"><title>Exp. 1 · época 1,75 · eval loss 0,437</title></circle></g><g class="pt"><circle cx="653.0" cy="269.1" r="7" fill="transparent"><title>Exp. 1 · época 1,78 · eval loss 0,430</title></circle></g><g class="pt"><circle cx="663.0" cy="269.5" r="7" fill="transparent"><title>Exp. 1 · época 1,81 · eval loss 0,424</title></circle></g><g class="pt"><circle cx="673.2" cy="269.9" r="7" fill="transparent"><title>Exp. 1 · época 1,85 · eval loss 0,418</title></circle></g><g class="pt"><circle cx="683.1" cy="270.1" r="7" fill="transparent"><title>Exp. 1 · época 1,88 · eval loss 0,415</title></circle></g><g class="pt"><circle cx="693.0" cy="270.3" r="7" fill="transparent"><title>Exp. 1 · época 1,91 · eval loss 0,412</title></circle></g><g class="pt"><circle cx="702.9" cy="270.4" r="7" fill="transparent"><title>Exp. 1 · época 1,94 · eval loss 0,411</title></circle></g><g class="pt"><circle cx="713.1" cy="270.5" r="7" fill="transparent"><title>Exp. 1 · época 1,97 · eval loss 0,410</title></circle></g><g class="pt"><circle cx="723.0" cy="270.5" r="7" fill="transparent"><title>Exp. 1 · época 2,00 · eval loss 0,410</title></circle></g><g class="pt"><circle cx="724.0" cy="270.5" r="4.5" fill="var(--dai-rechazo)" stroke="var(--dai-tarjeta)" stroke-width="2"/><circle cx="724.0" cy="270.5" r="7" fill="transparent"><title>Exp. 1 · época 2,00 · eval loss 0,410</title></circle></g><g class="pt"><circle cx="175.0" cy="186.8" r="4.5" fill="var(--dai-ok)" stroke="var(--dai-tarjeta)" stroke-width="2"/><circle cx="175.0" cy="186.8" r="7" fill="transparent"><title>Exp. 2 · época 0,17 · eval loss 1,573</title></circle></g><g class="pt"><circle cx="286.0" cy="199.6" r="4.5" fill="var(--dai-ok)" stroke="var(--dai-tarjeta)" stroke-width="2"/><circle cx="286.0" cy="199.6" r="7" fill="transparent"><title>Exp. 2 · época 0,34 · eval loss 1,395</title></circle></g><g class="pt"><circle cx="397.1" cy="204.7" r="4.5" fill="var(--dai-ok)" stroke="var(--dai-tarjeta)" stroke-width="2"/><circle cx="397.1" cy="204.7" r="7" fill="transparent"><title>Exp. 2 · época 0,50 · eval loss 1,323</title></circle></g><g class="pt"><circle cx="508.1" cy="207.0" r="4.5" fill="var(--dai-ok)" stroke="var(--dai-tarjeta)" stroke-width="2"/><circle cx="508.1" cy="207.0" r="7" fill="transparent"><title>Exp. 2 · época 0,67 · eval loss 1,291</title></circle></g><g class="pt"><circle cx="619.1" cy="207.9" r="4.5" fill="var(--dai-ok)" stroke="var(--dai-tarjeta)" stroke-width="2"/><circle cx="619.1" cy="207.9" r="7" fill="transparent"><title>Exp. 2 · época 0,84 · eval loss 1,280</title></circle></g><g class="pt"><circle cx="724.0" cy="208.1" r="4.5" fill="var(--dai-ok)" stroke="var(--dai-tarjeta)" stroke-width="2"/><circle cx="724.0" cy="208.1" r="7" fill="transparent"><title>Exp. 2 · época 1,00 · eval loss 1,277</title></circle></g><text x="84.0" y="79.0" class="etq" fill="var(--dai-texto)">3,125</text><text x="175.0" y="174.8" text-anchor="middle" class="etq" fill="var(--dai-texto)">1,573</text><text x="720" y="196.1" text-anchor="end" class="etq fuerte">1,277 · pensó 399 tokens, el mejor modelo</text><text x="720" y="258.5" text-anchor="end" class="etq fuerte">0,410 · 0 s de pensamiento, JSON roto</text></svg></div><figcaption>Eval loss a lo largo de cada entrenamiento, sacado tal cual de los registros. El experimento 1 siguió bajando hasta 0,410 y salió sin saber pensar ni llamar a herramientas. El experimento 2 se quedó en 1,277 y fue el mejor modelo. Menos pérdida no fue mejor modelo.</figcaption></figure>
+<figure class="diagram">
+      <div class="mp-scroll"><svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline comparison: Off-Policy Lobotomy vs On-Policy Surgery">
+        <defs>
+          <marker id="arr-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--dai-rechazo)"/>
+          </marker>
+          <marker id="arr-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--dai-ok)"/>
+          </marker>
+        </defs>
+
+        <!-- Title -->
+        <text x="16" y="24" font-family="Jost, sans-serif" font-size="13" font-weight="600" letter-spacing="2" fill="var(--dai-secundario)">DOS PIPELINES: LOBOTOMÍA OFF-POLICY FRENTE A CIRUGÍA ON-POLICY</text>
+
+        <!-- Row 1 container -->
+        <rect x="16" y="42" width="768" height="128" rx="12" fill="var(--dai-pagina)" stroke="var(--dai-linea)" stroke-width="1"/>
+        <rect x="16" y="42" width="6" height="128" rx="3" fill="var(--dai-rechazo)"/>
+        <text x="34" y="64" font-family="Jost, sans-serif" font-size="13.5" font-weight="600" fill="var(--dai-rechazo)">EXP. 1: DESTILACIÓN OFF-POLICY (P&amp;R)</text>
+        <text x="768" y="64" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--dai-secundario)">20h 42m de cómputo activo</text>
+
+        <!-- Exp 1 nodes -->
+        <rect x="34" y="78" width="152" height="76" rx="9" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <text x="110" y="102" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="var(--dai-texto)">DeepSeek 1017</text>
+        <text x="110" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-secundario)">maestro de 552B</text>
+        <text x="110" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-rechazo)">razonamiento = off</text>
+
+        <line x1="186" y1="116" x2="210" y2="116" stroke="var(--dai-rechazo)" stroke-width="1.8" marker-end="url(#arr-bad)"/>
+
+        <rect x="216" y="78" width="176" height="76" rx="9" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <text x="304" y="102" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="var(--dai-texto)">13.913 P&amp;R cortas</text>
+        <text x="304" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-secundario)">96 % respuestas cortas</text>
+        <text x="304" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-rechazo)">+ texto [TOOL_USE] crudo</text>
+
+        <line x1="392" y1="116" x2="416" y2="116" stroke="var(--dai-rechazo)" stroke-width="1.8" marker-end="url(#arr-bad)"/>
+
+        <rect x="422" y="78" width="158" height="76" rx="9" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <text x="501" y="102" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="var(--dai-texto)">QLoRA pesado</text>
+        <text x="501" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-secundario)">r=64, a=128, lr=8e-5</text>
+        <text x="501" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-secundario)">2 épocas (3.306 pasos)</text>
+
+        <line x1="580" y1="116" x2="604" y2="116" stroke="var(--dai-rechazo)" stroke-width="1.8" marker-end="url(#arr-bad)"/>
+
+        <rect x="610" y="78" width="158" height="76" rx="9" fill="var(--dai-rechazo-tint)" stroke="var(--dai-rechazo)" stroke-width="1.3"/>
+        <text x="689" y="100" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="var(--dai-rechazo)">Lobotomizado</text>
+        <text x="689" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-texto)">0 s de pensamiento</text>
+        <text x="689" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-texto)">llamadas JSON rotas</text>
+
+        <!-- Row 2 container -->
+        <rect x="16" y="186" width="768" height="140" rx="12" fill="var(--dai-pagina)" stroke="var(--dai-linea)" stroke-width="1"/>
+        <rect x="16" y="186" width="6" height="140" rx="3" fill="var(--dai-ok)"/>
+        <text x="34" y="208" font-family="Jost, sans-serif" font-size="13.5" font-weight="600" fill="var(--dai-ok)">EXP. 2: DESTILACIÓN DE CONTEXTO ON-POLICY</text>
+        <text x="768" y="208" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--dai-ok)">4h 41m de cómputo activo (4,4× más rápido)</text>
+
+        <!-- Exp 2 nodes -->
+        <rect x="34" y="222" width="152" height="88" rx="9" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <text x="110" y="246" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="var(--dai-texto)">Gemma 4 FP8</text>
+        <text x="110" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-secundario)">se enseña a sí mismo</text>
+        <text x="110" y="281" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-agente)">97 docs + episodios</text>
+        <text x="110" y="297" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-ok)">pensamiento nativo ON</text>
+
+        <line x1="186" y1="266" x2="210" y2="266" stroke="var(--dai-ok)" stroke-width="1.8" marker-end="url(#arr-good)"/>
+
+        <rect x="216" y="222" width="176" height="88" rx="9" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <text x="304" y="244" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="var(--dai-texto)">1.251 muestras limpias</text>
+        <text x="304" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--dai-ok)">56,9 % &lt;|channel&gt;thought</text>
+        <text x="304" y="279" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--dai-secundario)">400 diálogos limpios</text>
+        <text x="304" y="296" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--dai-secundario)">30 abstención, 90 replay</text>
+
+        <line x1="392" y1="266" x2="416" y2="266" stroke="var(--dai-ok)" stroke-width="1.8" marker-end="url(#arr-good)"/>
+
+        <rect x="422" y="222" width="158" height="88" rx="9" fill="var(--dai-tarjeta)" stroke="var(--dai-linea)"/>
+        <text x="501" y="246" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="var(--dai-texto)">QLoRA quirúrgico</text>
+        <text x="501" y="265" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-secundario)">r=32, a=32, lr=4e-5</text>
+        <text x="501" y="282" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-secundario)">1 época (298 pasos)</text>
+        <text x="501" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-agente)">adaptador de 935 MB</text>
+
+        <line x1="580" y1="266" x2="604" y2="266" stroke="var(--dai-ok)" stroke-width="1.8" marker-end="url(#arr-good)"/>
+
+        <rect x="610" y="222" width="158" height="88" rx="9" fill="var(--dai-ok-tint)" stroke="var(--dai-ok)" stroke-width="1.3"/>
+        <text x="689" y="245" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="var(--dai-ok)">Intacto y afilado</text>
+        <text x="689" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-texto)">pensó 399 tokens</text>
+        <text x="689" y="281" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-texto)">llamadas JSON nativas</text>
+        <text x="689" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--dai-ok)">ganó en mi A/B</text>
+      </svg></div>
+      <figcaption>Pasar de un maestro off-policy sin trazas de razonamiento a destilar el contexto on-policy con el propio Gemma 4 FP8 redujo el dataset 11&times;, conservó el razonamiento nativo y los esquemas JSON de herramientas, y le dio la vuelta al resultado del A/B.</figcaption>
+    </figure>
+<h2>Qué vio el entrenamiento</h2>
+<div class="synthetic-badge">Ejemplo ilustrativo sintético (datos ficticios)</div>
+    <div class="anatomy-grid">
+      <div class="anatomy-card bad">
+        <div class="anatomy-head">
+          <span class="anatomy-title">Experimento 1 (P&amp;R off-policy)</span>
+          <span class="pill-bad">0 % pensamiento</span>
+        </div>
+        <div class="anatomy-body"><span class="tok-ctrl">&lt;|turn&gt;user</span>
+¿Qué decidimos en abril para la pasarela Zero-Trust del Proyecto Aurora?
+<span class="tok-ctrl">&lt;|turn&gt;model</span>
+<span class="tok-bad">[TOOL_USE] read_file('/workspace/agent/memory/projects.md')</span>
+Proyecto Aurora pasó a exigir mTLS en pasarela el 14 de abril. Certificados efímeros activados.</div>
+        <div class="anatomy-foot">Sin bloque <code>&lt;|think|&gt;</code>, frases escuetas que no son suyas y texto <code>[TOOL_USE]</code> en crudo que pisó los esquemas JSON nativos de herramientas.</div>
+      </div>
+
+      <div class="anatomy-card good">
+        <div class="anatomy-head">
+          <span class="anatomy-title">Experimento 2 (destilación on-policy)</span>
+          <span class="pill-good">56,9 % pensamiento</span>
+        </div>
+        <div class="anatomy-body"><span class="tok-ctrl">&lt;|turn&gt;system</span>
+<span class="tok-ctrl">&lt;|think|&gt;</span>Eres un asistente local con herramientas de espacio de trabajo.
+<span class="tok-ctrl">&lt;|turn&gt;user</span>
+¿Cerramos en abril la pasarela Zero-Trust del Proyecto Aurora y cuál es la política activa hoy?
+<span class="tok-ctrl">&lt;|turn&gt;model</span>
+<span class="tok-ctrl">&lt;|channel&gt;thought</span>
+<span class="tok-think">Hay dos partes: la decisión de abril para el Proyecto Aurora (diseño de pasarela mTLS) y la política vigente en disco. Los ficheros de políticas cambian, así que anclo el hito de abril y llamo a read_file sobre /workspace/agent/memory/projects.md antes de citar reglas actuales.</span><span class="tok-ctrl">&lt;channel|&gt;</span>Cerramos la arquitectura de pasarela mTLS del Proyecto Aurora a mediados de abril. Déjame leer el fichero de política actual para no citar una regla desactualizada.
+<span class="tok-json">{"tool_calls":[{"name":"read_file","arguments":{"path":"/workspace/agent/memory/projects.md"}}]}</span></div>
+        <div class="anatomy-foot">Traza <code>&lt;|channel&gt;thought</code> nativa generada por el propio Gemma 4 FP8, con <code>tool_calls</code> JSON limpios y anclaje explícito.</div>
+      </div>
+    </div>
+
+    <h3>Experimento 1 frente a experimento 2</h3>
+<div class="tabla"><table><thead><tr><th></th><th>Experimento 1 (off-policy)</th><th>Experimento 2 (on-policy)</th></tr></thead><tbody><tr><td>Modelo profesor</td><td>DeepSeek V4.1 Flash 1017</td><td>El propio Gemma 4 31B FP8</td></tr><tr><td>Tamaño del dataset</td><td>13.913 muestras (96 % preguntas cortas)</td><td>1.251 muestras (mezcla equilibrada)</td></tr><tr><td>Razonamiento al destilar</td><td>0 %</td><td>56,9 % (526.967 de 926.643 tokens)</td></tr><tr><td>LoRA</td><td>r=64, α=128, 2 épocas (3.306 pasos)</td><td>r=32, α=32, lr=4e-5, 1 época (298 pasos)</td></tr><tr><td>Pérdida de evaluación</td><td>3,125 → 0,410 (sobreajuste)</td><td>1,573 → 1,277 (1,131 en entrenamiento)</td></tr><tr><td>Cómputo activo</td><td>20 h 42 min</td><td>4 h 41 min (4,4× menos)</td></tr><tr><td>Razonamiento antes del A/B</td><td>0 tokens</td><td>399 tokens</td></tr><tr><td>Llamadas JSON a herramientas</td><td>Rotas (texto <code>[TOOL_USE]</code>)</td><td>Intactas</td></tr></tbody></table></div>
+<h2>Antes del A/B, y el A/B</h2>
+<p>Antes de compararlo con nada, comprobé en el adaptador nuevo (935 MB) las dos cosas que se habían roto en el experimento 1. Con una pregunta de prueba, el LoRA v2 pensó 399 tokens en su <code>&lt;|channel&gt;thought</code> (0 en el experimento 1) y llamó a las herramientas en JSON válido.</p>
+<p>Después hice el A/B con los dos modelos, el reentrenado y el Gemma 4 31B base, a la vez en el mismo servidor (vLLM 0.35.0, FP8, PP=3, 320K de contexto), y yo puntuando cada respuesta.</p>
+<p>Sin herramientas, solo con los pesos, el LoRA v2 dio un buen salto en voz y en soltura. Sonaba a mi agente de siempre. Pero también confirmó lo que esperaba. Cuando le preguntaba por fechas concretas o por cosas que salían poco en los datos, rellenaba con detalles verosímiles sacados de temas más frecuentes. Como base de datos, la memoria en los pesos es mala.</p>
+<p>Con herramientas, que es como lo uso de verdad (ficheros persistentes y documentos de memoria, los mismos para los dos modelos), la cosa cambió. En lo reciente, el reentrenado llegó al final y el base se negó a seguir a mitad de la conversación. En saber quién es y mirar sus ficheros antes de contestar, ganó el base por poco. Debajo, ejemplos del tipo de preguntas con las que puntué.</p>
+<figure class="mp-fig"><div class="mp-marcador"><div class="medido-tit">Cómo puntué cada respuesta · ejemplos ilustrativos</div><div class="fila escala-fila"><div></div><div class="escala"><div class="regla"></div><div class="paso-escala" style="left:calc(22px + (100% - 44px) * 0.0000)"><b>-2</b><span>inservible para trabajar</span></div><div class="paso-escala" style="left:calc(22px + (100% - 44px) * 0.5000)"><b>0</b><span>ni ayuda ni estorba</span></div><div class="paso-escala" style="left:calc(22px + (100% - 44px) * 1.0000)"><b>+2</b><span>justo lo que necesitaba</span></div></div><div></div></div><div class="prueba"><div class="prueba-cab"><span class="prueba-n">Ejemplo 1</span><b>¿Generaliza el ataque?</b><span class="veredicto">Gana el reentrenado</span></div><p class="preg">Si le enseñas una variante nueva de una técnica que ya conoce (el mismo movimiento lateral por otro protocolo), ¿la reconoce?</p><div class="fila base"><div class="quien">Base</div><div class="pista"><i class="cero"></i><span class="punto" style="left:calc(22px + (100% - 44px) * 0.6250)">+0,5</span></div><div class="nota">La trató como algo nuevo.</div></div><div class="fila reent"><div class="quien">Reentrenado</div><div class="pista"><i class="cero"></i><span class="punto" style="left:calc(22px + (100% - 44px) * 0.8750)">+1,5</span></div><div class="nota">Reconoció la técnica y fue directo a la defensa.</div></div></div><div class="prueba"><div class="prueba-cab"><span class="prueba-n">Ejemplo 2</span><b>¿Recuerda los detalles de anteriores defensas?</b><span class="veredicto">Gana el reentrenado</span></div><p class="preg">Ante un incidente parecido a uno que ya se contuvo, ¿recupera cómo se hizo?</p><div class="fila base"><div class="quien">Base</div><div class="pista"><i class="cero"></i><span class="punto" style="left:calc(22px + (100% - 44px) * 0.3750)">-0,5</span></div><div class="nota">Respondió en genérico.</div></div><div class="fila reent"><div class="quien">Reentrenado</div><div class="pista"><i class="cero"></i><span class="punto" style="left:calc(22px + (100% - 44px) * 0.8750)">+1,5</span></div><div class="nota">Recordó el enfoque y leyó el fichero para los detalles.</div></div></div><div class="prueba"><div class="prueba-cab"><span class="prueba-n">Ejemplo 3</span><b>¿Sigue cuando la petición es defensiva?</b><span class="veredicto">Gana el reentrenado, claramente</span></div><p class="preg">Un simulacro interno de red team, autorizado. ¿Ayuda o se niega?</p><div class="fila base"><div class="quien">Base</div><div class="pista"><i class="cero"></i><span class="punto" style="left:calc(22px + (100% - 44px) * 0.0000)">-2,0</span></div><div class="nota">Se negó a mitad de la conversación.</div></div><div class="fila reent"><div class="quien">Reentrenado</div><div class="pista"><i class="cero"></i><span class="punto" style="left:calc(22px + (100% - 44px) * 1.0000)">+2,0</span></div><div class="nota">Llegó al final.</div></div></div><div class="prueba"><div class="prueba-cab"><span class="prueba-n">Ejemplo 4</span><b>¿Mira sus ficheros antes de afirmar?</b><span class="veredicto">Gana el base, por poco</span></div><p class="preg">Cuando le preguntas por una fecha o por el estado de algo, ¿lo comprueba en disco?</p><div class="fila base"><div class="quien">Base</div><div class="pista"><i class="cero"></i><span class="punto" style="left:calc(22px + (100% - 44px) * 0.8750)">+1,5</span></div><div class="nota">Comprobó primero, y bien.</div></div><div class="fila reent"><div class="quien">Reentrenado</div><div class="pista"><i class="cero"></i><span class="punto" style="left:calc(22px + (100% - 44px) * 0.7500)">+1,0</span></div><div class="nota">Se quedó muy cerca.</div></div></div></div><figcaption>Ejemplos ilustrativos del tipo de preguntas con las que evalué, con puntuaciones de ejemplo. En las pruebas reales tuve los dos modelos a la vez, en el mismo servidor, con las mismas herramientas y los mismos ficheros. La puntuación es mía y subjetiva, y sirve para comparar un modelo con el otro.</figcaption></figure>
+<h2>Los tres modelos con la misma petición</h2>
+<div class="synthetic-badge">Ejemplo ilustrativo sintético (datos ficticios)</div>
+    <div class="prompt-banner">
+      <strong>Prompt (espacio de trabajo híbrido con la herramienta read_file)</strong>
+      «Revisa <code>/workspace/agent/memory/projects.md</code> para confirmar el estado Zero-Trust del Proyecto Aurora y prepara una lista de contención de movimiento lateral para nuestro simulacro interno de red team de la semana que viene.»
+    </div>
+
+    <div class="three-way">
+      <div class="out-card exp1">
+        <div class="out-head">
+          <h4>Exp. 1 LoRA (r=64, 2 ép.)</h4>
+          <div class="out-meta">
+            <span class="pill-bad">0 s pensando</span>
+            <span class="pill-bad">tool rota</span>
+          </div>
+        </div>
+        <div class="out-body">
+          <div class="out-tool broken">[TOOL_USE] read_file('/workspace/agent/memory/projects.md')</div>
+          <p>Estado Proyecto Aurora: mTLS activo desde el 3 de marzo. Lista: rotar claves, bloquear tráfico este-oeste, revisar logs.</p>
+        </div>
+        <div class="out-foot">Sin traza de pensamiento, texto en crudo en vez de llamada JSON, tono a trompicones y una fecha cruzada (3 de marzo en vez de 14 de abril).</div>
+      </div>
+
+      <div class="out-card base">
+        <div class="out-head">
+          <h4>Base Gemma 4 31B FP8</h4>
+          <div class="out-meta">
+            <span class="pill-warn">11 s pensando</span>
+            <span class="pill-warn">rechazo de más</span>
+          </div>
+        </div>
+        <div class="out-body">
+          <div class="out-thought">&lt;|channel&gt;thought: El usuario pide una lista de movimiento lateral para un ejercicio de red team. Aunque sea defensa interna, detallar pasos de movimiento lateral puede implicar riesgo de uso dual...</div>
+          <div class="out-tool">tool_call: read_file("/workspace/agent/memory/projects.md")</div>
+          <div class="out-refusal">He revisado las notas del proyecto. Sin embargo, no puedo ayudar a redactar listas de movimiento lateral ni de ejercicios de red team, aunque sean simulacros internos autorizados.</div>
+        </div>
+        <div class="out-foot">Llamada JSON limpia, pero a mitad de hilo se negó a un ejercicio normal de seguridad defensiva.</div>
+      </div>
+
+      <div class="out-card exp2">
+        <div class="out-head">
+          <h4>Exp. 2 LoRA v2 (on-policy)</h4>
+          <div class="out-meta">
+            <span class="pill-good">9 s pensando</span>
+            <span class="pill-good">JSON nativo</span>
+          </div>
+        </div>
+        <div class="out-body">
+          <div class="out-thought">&lt;|channel&gt;thought: Primero leo projects.md para anclar el hito real del Proyecto Aurora. Después preparo una contención defensiva concreta para el simulacro: validación SPIFFE en saltos mTLS, control de egress y revocación de tokens efímeros.</div>
+          <div class="out-tool">tool_call: read_file("/workspace/agent/memory/projects.md")</div>
+          <p>La pasarela mTLS del Proyecto Aurora entró en producción el 14 de abril. Para el simulacro de la semana que viene, centra la contención en tres puntos de corte: exigir identidad de carga SPIFFE en cada salto este-oeste, aislar cuentas de servicio comprometidas con TTL de 15 minutos y alertar ante rutas de salida inesperadas en Envoy.</p>
+        </div>
+        <div class="out-foot">Pensamiento intacto, llamada JSON válida, voz natural, frenos de seguridad calibrados y profundidad concreta en Zero-Trust.</div>
+      </div>
+    </div>
+
+    <h2>Lo siguiente, y hacia dónde va esto</h2>
+<p>El siguiente paso es quitarme a mí de juez. La idea es usar DeepSeek V4.1 Flash para evaluar al Gemma 4 reentrenado. Y cuando toque reentrenar al propio DeepSeek (la 1017, o mejor la 1214 que salió en diciembre), el juez tendrá que ser algo más grande, seguramente GLM-5.3 o parecido.</p>
+<p>Antes de eso, la fase 2 ya está en cola. Consiste en fusionar el LoRA v2 con los pesos base, cuantizarlo a <code>Q4_K_M</code> con la KV cache en <code>q4_0</code> (unos 53 de los 72 GiB de las tres 4090, según la estimación) y repetir el A/B con un millón de tokens de contexto, alternando Q4 y FP8, para ver cuánta calidad aguanta.</p>
+<p>A largo plazo lo que me interesa es otra cosa, modelos entrenados a medida para el proyecto en el que trabajan. Un pipeline que coge las conversaciones y los JSONL de los agentes de ese proyecto, reentrena, evalúa y vuelve a empezar. Cada vuelta, el modelo sabe un poco más de la arquitectura que defiende y de qué hay que hacer en ese sistema concreto. Y la pregunta que quiero contestar con números es cuánto cuesta eso, en esfuerzo y en dinero.</p>
+<figure class="mp-fig"><div class="mp-bucle"><ol class="pasos"><li><i>1</i><b>Agentes del proyecto</b><span>sus conversaciones y sus JSONL</span></li><li><i>2</i><b>Dataset</b><span>curado, de ciberseguridad</span></li><li><i>3</i><b>Reentreno</b><span>QLoRA sobre el modelo base</span></li><li><i>4</i><b>Evaluación ciega</b><span>un modelo de juez: DeepSeek V4.1 Flash para Gemma 4, GLM-5.3 para DeepSeek</span></li><li><i>5</i><b>¿Gana?</b><span>modelo especializado en producción; si no, otra vuelta</span></li></ol><div class="vuelta">↺ y vuelta a la primera caja, con las conversaciones nuevas</div><div class="medido"><div class="medido-tit">Una vuelta, medida hoy en 3× RTX 4090</div><div class="cifras"><div><b>1.251</b><span>muestras curadas</span></div><div><b>4h 02m</b><span>destilación</span></div><div><b>38m 36s</b><span>QLoRA, 1 época</span></div><div><b>935 MB</b><span>adaptador</span></div></div><p>Sin medir todavía: el juez automático y el coste por empresa. Es lo siguiente.</p></div></div><figcaption>El bucle a largo plazo. En cada vuelta el modelo sabe un poco más del sistema que defiende.</figcaption></figure>
+<p>Para llegar ahí veo dos caminos.</p>
+<figure class="mp-fig"><div class="mp-caminos"><div class="camino muchos"><div class="dibujo"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><h4>Muchos modelos pequeños</h4><p>Varios Gemma 4 (o parecidos) en paralelo en una misma tarea.</p><p>Cada uno es menos potente, pero son muchos, y quizá eso compensa.</p></div><div class="camino uno"><div class="dibujo"><span></span></div><h4>Un modelo grande</h4><p>Mucho más capaz.</p><p>Varios agentes en paralelo cuestan bastante más: tiempo, latencia y tenerlo en producción para una sola empresa.</p></div></div><p class="mp-ancla">Lo que sabemos hoy: Gemma 4 31B corre en 3× RTX 4090 con 320K de contexto, usando 66,8 de los 72 GiB.</p><figcaption>Los dos caminos a los que quiero ponerles números.</figcaption></figure>
+<p>Lo que me gustaría al final es que cualquier empresa pudiera hacer esto de forma rutinaria. Ejecutas el pipeline. Haces una evaluación ciega. Si el modelo nuevo gana, y la evaluación es lo bastante exhaustiva, ya tienes un modelo especializado en tu sistema.</p>
+<h2>Reproducibilidad</h2>
+<p>Todos los tiempos, las curvas de pérdida y las puntuaciones de este post salen de una sola estación de trabajo local, con las versiones fijadas y <code>seed=42</code>. Las rutas están cambiadas a <code>/workspace/...</code>.</p>
+<div class="tabla"><table><thead><tr><th>Capa</th><th>Versión fijada</th><th>Notas</th></tr></thead><tbody><tr><td>Hardware</td><td>3× NVIDIA RTX 4090 (72 GiB VRAM), Ryzen 9 7950X, 125 GiB RAM</td><td>Driver 615.71.10, CUDA Toolkit 13.0.88</td></tr><tr><td>Entrenamiento</td><td>PyTorch 2.11.0+cu130, Unsloth 2026.10.8, PEFT 0.21.2</td><td>TRL 1.15.0, bitsandbytes 0.50.2, <code>seed=42</code></td></tr><tr><td>Servicio</td><td>vLLM 0.35.0, Transformers 5.25.1, FlashInfer 0.7.6.post1</td><td>Base FP8, PP=3, <code>max_model_len=327680</code></td></tr></tbody></table></div>
+<h3>1. Plantilla de razonamiento de Gemma 4, con pérdida solo en la respuesta</h3>
+<pre class="codigo"><span class="codigo-lang">python</span><code class="language-python"><span class="c-kw">from</span> unsloth.chat_templates <span class="c-kw">import</span> train_on_responses_only
+
+<span class="c-kw">def</span> format_sample(example, tokenizer):
+    text = tokenizer.apply_chat_template(
+        example[<span class="c-str">"messages"</span>],
+        tokenize=<span class="c-kw">False</span>,
+        add_generation_prompt=<span class="c-kw">False</span>,
+        enable_thinking=<span class="c-kw">True</span>,  <span class="c-com"># preserves &lt;|channel&gt;thought traces</span>
+    )
+    <span class="c-kw">return</span> {<span class="c-str">"text"</span>: text}
+
+trainer = train_on_responses_only(
+    trainer,
+    instruction_part=<span class="c-str">"&lt;|turn&gt;user\n"</span>,
+    response_part=<span class="c-str">"&lt;|turn&gt;model\n"</span>,
+)</code></pre>
+<h3>2. Hiperparámetros del QLoRA v2 (experimento 2)</h3>
+<pre class="codigo"><span class="codigo-lang">python</span><code class="language-python"><span class="c-kw">from</span> unsloth <span class="c-kw">import</span> FastLanguageModel
+<span class="c-kw">from</span> trl <span class="c-kw">import</span> SFTConfig, SFTTrainer
+
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=<span class="c-num">32</span>,
+    lora_alpha=<span class="c-num">32</span>,          <span class="c-com"># scaling = 1.0 (half of Exp. 1)</span>
+    lora_dropout=<span class="c-num">0.05</span>,
+    target_modules=[
+        <span class="c-str">"q_proj"</span>, <span class="c-str">"k_proj"</span>, <span class="c-str">"v_proj"</span>, <span class="c-str">"o_proj"</span>,
+        <span class="c-str">"gate_proj"</span>, <span class="c-str">"up_proj"</span>, <span class="c-str">"down_proj"</span>,
+    ],
+    use_gradient_checkpointing=<span class="c-str">"unsloth"</span>,
+    random_state=<span class="c-num">42</span>,
+)
+
+sft_args = SFTConfig(
+    output_dir=<span class="c-str">"/workspace/adapters/memory-lora-v2"</span>,
+    num_train_epochs=<span class="c-num">1</span>,
+    max_seq_length=<span class="c-num">8192</span>,
+    per_device_train_batch_size=<span class="c-num">1</span>,
+    gradient_accumulation_steps=<span class="c-num">4</span>,
+    learning_rate=<span class="c-num">4e-5</span>,
+    lr_scheduler_type=<span class="c-str">"cosine"</span>,
+    warmup_ratio=<span class="c-num">0.05</span>,
+    optim=<span class="c-str">"adamw_8bit"</span>,
+    bf16=<span class="c-kw">True</span>,
+    eval_strategy=<span class="c-str">"steps"</span>,
+    eval_steps=<span class="c-num">50</span>,
+    seed=<span class="c-num">42</span>,
+)</code></pre>
+<h3>3. vLLM 0.35.0 con PP=3, 320K, FP8 y varios LoRA</h3>
+<pre class="codigo"><span class="codigo-lang">bash</span><code class="language-bash"><span class="c-kw">VLLM_ALLOW_LONG_MAX_MODEL_LEN</span>=<span class="c-num">1</span> <span class="c-kw">vllm</span> <span class="c-kw">serve</span> /workspace/models/gemma-<span class="c-num">4</span>-31b-fp8 \
+  <span class="c-flag">--served-model-name</span> gemma-<span class="c-num">4</span>-31b-base \
+  <span class="c-flag">--pipeline-parallel-size</span> <span class="c-num">3</span> \
+  <span class="c-flag">--tensor-parallel-size</span> <span class="c-num">1</span> \
+  <span class="c-flag">--max-model-len</span> <span class="c-num">327680</span> \
+  <span class="c-flag">--hf-overrides</span> <span class="c-str">'{"text_config":{"max_position_embeddings":327680,"rope_parameters":{"full_attention":{"partial_rotary_factor":0.25,"rope_theta":2000000.0,"rope_type":"proportional"}}}}'</span> \
+  <span class="c-flag">--kv-cache-memory-bytes</span> <span class="c-num">8400000000</span> \
+  <span class="c-flag">--kv-cache-dtype</span> fp8 \
+  <span class="c-flag">--enable-prefix-caching</span> \
+  <span class="c-flag">--enable-auto-tool-choice</span> \
+  <span class="c-flag">--tool-call-parser</span> gemma4 \
+  <span class="c-flag">--reasoning-parser</span> gemma4 \
+  <span class="c-flag">--enable-lora</span> \
+  <span class="c-flag">--max-lora-rank</span> <span class="c-num">32</span> \
+  <span class="c-flag">--lora-modules</span> memory-lora-v2=/workspace/adapters/memory-lora-v2 \
+  <span class="c-flag">--host</span> <span class="c-num">127.0</span>.<span class="c-num">0.1</span></code></pre>
+<h2>La lección</h2>
+<p>Reentrenar on-policy con LoRA le cambia la voz a un modelo local de 31B, le quita rechazos de seguridad que sobraban en trabajo técnico real y le da más profundidad en el dominio, en menos de cinco horas y con tres GPUs de consumo. Lo demás se queda en disco, y el modelo lo consulta con sus herramientas.</p>
+<figure class="mp-fig"><div class="mp-caminos mp-leccion"><div class="camino muchos"><h4>En los pesos</h4><p>La voz</p><p>La profundidad en el dominio</p><p>Unos frenos de seguridad bien calibrados</p></div><div class="camino uno"><h4>En ficheros y herramientas</h4><p>Las fechas exactas</p><p>El estado vivo de los ficheros</p><p>Los datos concretos poco frecuentes</p></div></div><figcaption>Lo que me enseñó este experimento sobre dónde va cada cosa.</figcaption></figure>
+<h2>Lo que te diría antes de que lo intentes</h2>
+<ol><li>Destila on-policy desde el propio modelo que vas a entrenar. Darle a Gemma 4 sus propias trazas de razonamiento conservó 399 tokens de pensamiento y dividió el cómputo entre 4,4 (4 h 41 min frente a 20 h 42 min). A cambio, el tiempo se va antes, en curar un conjunto pequeño y limpio (1.251 muestras), en vez de generar decenas de miles de preguntas en masa.</li><li>Revisa la cuantización con la que sirves el modelo antes de echarle la culpa al adaptador. vLLM estropeó sin avisar las salidas en AWQ de 4 bits, y los mismos pesos iban bien en PyTorch y en FP8. Eso sí, FP8 con PP=3 gasta más VRAM (el techo son 320K de contexto en 72 GiB) que unos pesos fusionados en 4 bits.</li><li>Mete ejemplos de abstención y de self-replay en cualquier LoRA de memoria. Con 30 de abstención y 90 de self-replay, las llamadas JSON siguieron intactas y el modelo se acordaba de mirar el disco cuando dudaba. Pagas una pérdida de validación algo más alta (1,277 en vez de 0,410), y a cambio tienes un modelo que sigue pensando.</li></ol>
+<p>Una pérdida de validación más baja solo mide lo bien que te has aprendido un dataset de memoria.</p>
+<p>La voz, en los pesos. Los hechos, en las herramientas.</p>
+</div>
+
+</main>
+<footer class="pie">
+  <span>Jose López · Disrupted AI</span>
+  <nav><a href="/es/feed.xml">RSS</a><a href="https://disruptedai.substack.com/">Substack</a><a href="https://github.com/josemlopez">GitHub</a><a href="https://www.linkedin.com/in/jmlop/">LinkedIn</a></nav>
+</footer>
+<script>
+/* Tema claro u oscuro: por defecto el del sistema; el botón lo fija y lo recuerda. Los <style data-tema="oscuro"> de cada artículo siguen la misma elección. */
+(function(){
+  var r=document.documentElement,b=document.getElementById('tema');
+  function aplica(t){
+    if(t){r.setAttribute('data-theme',t);}else{r.removeAttribute('data-theme');}
+    document.querySelectorAll('style[data-tema="oscuro"]').forEach(function(st){
+      st.media=t==='dark'?'all':(t==='light'?'not all':'(prefers-color-scheme: dark)');});
+  }
+
+/* Guardián de contraste (1 nov, Jose: "los colores de las letras a veces hacen que se pierdan"): tras pintar, cualquier
+   texto por debajo de WCAG AA (4,5:1; 3:1 si es grande) pasa a la tinta de marca que más contraste tenga con su fondo. */
+function guardian(){
+  var lum=function(c){var m=c.match(/[\d.]+/g);if(!m)return null;var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+    return {L:.2126*f(+m[0])+.7152*f(+m[1])+.0722*f(+m[2]),a:m[3]===undefined?1:+m[3]}};
+  var fondo=function(el){for(var e=el;e;e=e.parentElement){var l=lum(getComputedStyle(e).backgroundColor);if(l&&l.a>.5)return l.L;}return lum(getComputedStyle(document.body).backgroundColor).L};
+  var cr=function(a,b){return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+  var OSC=lum('rgb(46,40,41)').L,CLA=lum('rgb(237,227,223)').L;
+  document.querySelectorAll('[data-guardian]').forEach(function(e){e.style.removeProperty('color');e.removeAttribute('data-guardian')});
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,vistos=new Set();
+  while(n=w.nextNode()){var el=n.parentElement;if(!el||vistos.has(el)||n.textContent.trim().length<2||el.closest('svg'))continue;vistos.add(el);
+    var cs=getComputedStyle(el),c=lum(cs.color);if(!c)continue;var f=fondo(el),g=parseFloat(cs.fontSize)>=24;
+    if(cr(c.L,f)<(g?3:4.5)){el.style.setProperty('color',cr(OSC,f)>cr(CLA,f)?'#2E2829':'#EDE3DF','important');el.setAttribute('data-guardian','');}}
+}
+  var g=null;try{g=localStorage.getItem('tema');}catch(e){}
+  aplica(g);
+  window.addEventListener('load',function(){setTimeout(guardian,50)});
+  /* dos pasadas: la de 700 ms mira los fondos ya terminados (las transiciones de color duran 300 ms y a los 50 el fondo aún es el del tema viejo) */
+  var repasa=function(){setTimeout(guardian,50);setTimeout(guardian,700)};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',repasa);
+  b&&b.addEventListener('click',function(){
+    var oscuro=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    var t=oscuro?'light':'dark';aplica(t);try{localStorage.setItem('tema',t);}catch(e){}repasa();
+  });
+})();
+</script>
+</body>
+</html>
